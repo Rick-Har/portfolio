@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f6">
+    <meta name="description" content="人がどこで迷うのかを考え、映像、ゲーム、仕組みにする。原田 陸の制作ポートフォリオです。">
+    <title>原田 陸 | Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./content.js" defer></script>
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <div id="top">
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="wordmark" href="#top" aria-label="原田 陸、先頭へ">原田 陸</a>
+          <nav id="site-nav" class="site-nav" aria-label="ページ内ナビゲーション"></nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section id="about" class="hero content-width" aria-labelledby="hero-title" hidden>
+          <p id="affiliation" class="eyebrow"></p>
+          <h1 id="hero-title"></h1>
+          <p id="hero-description" class="hero-description"></p>
+        </section>
+
+        <section id="works" class="works-section content-width" aria-labelledby="works-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SELECTED WORKS</p>
+              <h2 id="works-title">代表作</h2>
+            </div>
+            <p id="works-count" class="works-count" aria-live="polite"></p>
+          </div>
+          <div id="featured-list" class="project-grid"></div>
+          <p id="empty-state" class="empty-state" hidden>作品は準備中です。</p>
+        </section>
+
+        <section id="code-section" class="content-width secondary-section" aria-labelledby="code-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CODE &amp; TECHNOLOGY</p>
+              <h2 id="code-title">コードから見る実装</h2>
+            </div>
+          </div>
+          <p class="code-intro">手元の制作物から、設計の一部がわかる実コードを抜粋しています。AIの実装支援を含む作品もあり、掲載はすべてを本人が単独で書いたという意味ではありません。試作・架空デモには、その段階や制約を記載しています。</p>
+          <div id="code-samples" class="code-sample-grid"></div>
+        </section>
+
+        <section id="research-section" class="content-width secondary-section" aria-labelledby="research-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RESEARCH PLAN</p>
+              <h2 id="research-title">研究計画</h2>
+            </div>
+          </div>
+          <article id="research-card" class="research-card"></article>
+        </section>
+
+        <section id="other-section" class="content-width secondary-section" aria-labelledby="other-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MORE WORKS</p>
+              <h2 id="other-title">その他の制作・活動</h2>
+            </div>
+          </div>
+          <div id="other-groups" class="other-groups"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner content-width">
+          <div>
+            <p class="footer-label">原田 陸</p>
+            <nav id="contact-links" class="contact-links" aria-label="連絡先" hidden></nav>
+          </div>
+          <a class="back-to-top" href="#top">先頭へ戻る <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
