@@ -37,7 +37,9 @@ python -m http.server 8000
 
 ## GitHub Pages で公開
 
-GitHub Pages は `rikunoru-japanese-portfolio-website` ブランチのルートを公開元として使用します。変更をこのブランチへ push すると自動で更新されます。公開 URL は GitHub リポジトリの **Settings → Pages** に表示されます。
+公開サイト: <https://rikunoru.github.io/portfolio/>
+
+GitHub Pages は `rikunoru-japanese-portfolio-website` ブランチのルートを公開元として使用します。変更をこのブランチへ push すると自動で更新されます。公開元は GitHub リポジトリの **Settings → Pages** から確認できます。
 
 ## 公開前の確認事項
 
