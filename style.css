@@ -90,6 +90,14 @@ summary:focus-visible {
   color: var(--blue);
 }
 
+.header-controls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -104,6 +112,33 @@ summary:focus-visible {
 
 .site-nav a:hover {
   color: var(--blue);
+}
+
+.language-switch {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.language-switch a {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.language-switch a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
 }
 
 .hero {
@@ -560,6 +595,10 @@ summary:focus-visible {
     gap: 16px;
   }
 
+  .header-controls {
+    gap: 10px;
+  }
+
   .works-section {
     padding-block: 24px 76px;
   }
@@ -605,6 +644,12 @@ summary:focus-visible {
 
   .site-nav {
     gap: 18px;
+  }
+
+  .header-controls {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .section-heading {

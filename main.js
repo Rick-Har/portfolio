@@ -1,7 +1,116 @@
 (function () {
   "use strict";
 
-  const content = window.portfolioContent || {};
+  const language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "ja";
+  const content = language === "en" ? window.portfolioContentEn : window.portfolioContent;
+  if (!content) {
+    throw new Error("Portfolio content for the selected language could not be loaded.");
+  }
+  const ui =
+    language === "en"
+      ? {
+          skipLink: "Skip to content",
+          navLabel: "On this page",
+          navAbout: "About",
+          navWorks: "Selected work",
+          navCode: "Code & technology",
+          navResearch: "Research",
+          navOther: "More work",
+          languageLabel: "Language",
+          contactLabel: "Contact",
+          backToTop: "Back to top",
+          worksEyebrow: "SELECTED WORKS",
+          worksTitle: "Selected work",
+          emptyState: "No projects are listed yet.",
+          codeTitle: "Implementation through code",
+          codeIntro:
+            "Explore the problem, design choices, technologies, and verified scope of each project. Code excerpts include context and reading notes. Some work involved AI assistance; where records do not establish an individual's contribution, this portfolio does not claim solo authorship. The public TRIP QUEST demo is a separate rebuild based on the feature description, not the original file. Links and images are included only when publication and usage rights are confirmed. Prototypes and fictional demos are labeled with their stage and limitations.",
+          researchTitle: "Research",
+          otherTitle: "More work and activities",
+          caseStudy: "Read the case study",
+          codeShow: "Show code",
+          codeReadingTitle: "Code notes",
+          sourcePrefix: "Source: ",
+          technologies: "Fields and technologies",
+          demoLink: "View demo",
+          sourceLink: "View source",
+          metaDescription:
+            "Rick Har's portfolio: identifying moments of uncertainty and using data and prototypes to make the next step clearer.",
+          itemCount: function (count) {
+            return count + (count === 1 ? " item" : " items");
+          }
+        }
+      : {
+          skipLink: "本文へ移動",
+          navLabel: "ページ内ナビゲーション",
+          navAbout: "プロフィール",
+          navWorks: "代表作",
+          navCode: "コード・技術",
+          navResearch: "研究計画",
+          navOther: "その他の制作",
+          languageLabel: "言語",
+          contactLabel: "連絡先",
+          backToTop: "先頭へ戻る",
+          worksEyebrow: "SELECTED WORKS",
+          worksTitle: "代表作",
+          emptyState: "作品は準備中です。",
+          codeTitle: "コードから見る実装",
+          codeIntro:
+            "制作物ごとに、課題・設計・技術選択・確認できている範囲をまとめました。コード例には実ソースの抜粋と読みどころを添えています。AIの実装支援を含む作品もあり、本人の担当範囲が資料で特定できない場合は単独実装と主張していません。TRIP QUESTは共有された説明から再構成した公開デモで、元ファイルではありません。作品本体のリンクや画像は、公開先と利用許諾を確認できたものだけを追加します。試作・架空デモには、その段階や制約を記載しています。",
+          researchTitle: "研究計画",
+          otherTitle: "その他の制作・活動",
+          caseStudy: "制作の詳しい内容を見る",
+          codeShow: "コードを表示",
+          codeReadingTitle: "コードの読みどころ",
+          sourcePrefix: "出典: ",
+          technologies: "分野・使用技術",
+          demoLink: "デモを見る",
+          sourceLink: "コードを見る",
+          metaDescription:
+            "人が迷う場面を見つけ、データと試作で次の一歩をつくる。Rick Harの制作ポートフォリオです。",
+          itemCount: function (count) {
+            return count + "件";
+          }
+        };
+  const staticText = {
+    skipLink: ui.skipLink,
+    worksEyebrow: ui.worksEyebrow,
+    worksTitle: ui.worksTitle,
+    emptyState: ui.emptyState,
+    codeTitle: ui.codeTitle,
+    codeIntro: ui.codeIntro,
+    researchTitle: ui.researchTitle,
+    otherTitle: ui.otherTitle,
+    backToTop: ui.backToTop
+  };
+  Object.keys(staticText).forEach(function (key) {
+    const element = document.querySelector('[data-i18n="' + key + '"]');
+    if (element) {
+      element.textContent = staticText[key];
+    }
+  });
+  document.documentElement.lang = language;
+  document.title = content.displayName + " | Portfolio";
+  const descriptionMeta = document.querySelector('meta[name="description"]');
+  if (descriptionMeta) {
+    descriptionMeta.content = ui.metaDescription;
+  }
+  document.querySelector(".wordmark").setAttribute(
+    "aria-label",
+    language === "en" ? content.displayName + ", home" : content.displayName + "、先頭へ"
+  );
+  document.getElementById("site-nav").setAttribute("aria-label", ui.navLabel);
+  document.getElementById("language-switch").setAttribute("aria-label", ui.languageLabel);
+  document.getElementById("contact-links").setAttribute("aria-label", ui.contactLabel);
+  document.querySelectorAll("#language-switch a").forEach(function (link) {
+    const linkLanguage = new URL(link.href).searchParams.get("lang") || "ja";
+    if (linkLanguage === language) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
   const featuredProjects = validItems(content.featuredProjects).filter(function (project) {
     return nonEmptyText(project.title);
   });
@@ -21,10 +130,8 @@
   const introduction = nonEmptyText(content.introduction);
   const hero = document.getElementById("about");
 
-  document.title = displayName + " | Portfolio";
   const wordmark = document.querySelector(".wordmark");
   wordmark.textContent = displayName;
-  wordmark.setAttribute("aria-label", displayName + "、先頭へ");
   document.querySelector(".footer-label").textContent = displayName;
 
   renderHero();
@@ -97,17 +204,17 @@
   function renderNavigation() {
     const nav = document.getElementById("site-nav");
     if (!hero.hidden) {
-      appendTextLink(nav, "#about", "プロフィール");
+      appendTextLink(nav, "#about", ui.navAbout);
     }
-    appendTextLink(nav, "#works", "代表作");
+    appendTextLink(nav, "#works", ui.navWorks);
     if (codeSamples.length) {
-      appendTextLink(nav, "#code-section", "コード・技術");
+      appendTextLink(nav, "#code-section", ui.navCode);
     }
     if (research) {
-      appendTextLink(nav, "#research-section", "研究計画");
+      appendTextLink(nav, "#research-section", ui.navResearch);
     }
     if (otherGroups.length) {
-      appendTextLink(nav, "#other-section", "その他の制作");
+      appendTextLink(nav, "#other-section", ui.navOther);
     }
   }
 
@@ -195,7 +302,7 @@
     const disclosure = document.createElement("details");
     disclosure.className = "case-study";
     const summary = document.createElement("summary");
-    summary.textContent = "制作の詳しい内容を見る";
+    summary.textContent = ui.caseStudy;
     disclosure.appendChild(summary);
 
     const content = document.createElement("div");
@@ -239,7 +346,7 @@
     }
     const list = document.createElement("ul");
     list.className = "technology-list";
-    list.setAttribute("aria-label", "分野・使用技術");
+    list.setAttribute("aria-label", ui.technologies);
     items.forEach(function (technology) {
       appendText(list, "li", "", technology.trim());
     });
@@ -298,13 +405,13 @@
 
       const source = nonEmptyText(sample.source);
       if (source) {
-        appendText(card, "p", "code-sample-source", "出典: " + source);
+        appendText(card, "p", "code-sample-source", ui.sourcePrefix + source);
       }
 
       const disclosure = document.createElement("details");
       disclosure.className = "code-sample-details";
       const summary = document.createElement("summary");
-      summary.textContent = "コードを表示";
+      summary.textContent = ui.codeShow;
       disclosure.appendChild(summary);
 
       const pre = document.createElement("pre");
@@ -323,7 +430,7 @@
       if (readingGuide.length) {
         const guide = document.createElement("div");
         guide.className = "code-reading-guide";
-        appendText(guide, "h4", "code-reading-title", "コードの読みどころ");
+        appendText(guide, "h4", "code-reading-title", ui.codeReadingTitle);
         const list = document.createElement("ul");
         readingGuide.forEach(function (point) {
           appendText(list, "li", "", nonEmptyText(point));
@@ -353,7 +460,7 @@
       disclosure.className = "other-group";
       const summary = document.createElement("summary");
       appendText(summary, "span", "other-group-title", group.title.trim());
-      appendText(summary, "span", "other-group-count", String(items.length) + "件");
+      appendText(summary, "span", "other-group-count", ui.itemCount(items.length));
       disclosure.appendChild(summary);
 
       const list = document.createElement("ul");
@@ -390,8 +497,8 @@
   function renderProjectLinks(parent, project) {
     const links = document.createElement("div");
     links.className = "project-links";
-    appendExternalLink(links, project.demoUrl, "デモを見る");
-    appendExternalLink(links, project.sourceUrl, "コードを見る");
+    appendExternalLink(links, project.demoUrl, ui.demoLink);
+    appendExternalLink(links, project.sourceUrl, ui.sourceLink);
     if (links.childElementCount) {
       parent.appendChild(links);
     }

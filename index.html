@@ -6,17 +6,24 @@
     <meta name="theme-color" content="#faf9f6">
     <meta name="description" content="人が迷う場面を見つけ、データと試作で次の一歩をつくる。Rick Harの制作ポートフォリオです。">
     <title>Rick Har | Portfolio</title>
-    <link rel="stylesheet" href="./style.css?v=5">
-    <script src="./content.js?v=6" defer></script>
-    <script src="./main.js?v=5" defer></script>
+    <link rel="stylesheet" href="./style.css?v=6">
+    <script src="./content.js?v=8" defer></script>
+    <script src="./content.en.js?v=1" defer></script>
+    <script src="./main.js?v=6" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">本文へ移動</a>
+    <a class="skip-link" href="#main" data-i18n="skipLink">本文へ移動</a>
     <div id="top">
       <header class="site-header">
         <div class="header-inner">
           <a class="wordmark" href="#top" aria-label="Rick Har、先頭へ">Rick Har</a>
-          <nav id="site-nav" class="site-nav" aria-label="ページ内ナビゲーション"></nav>
+          <div class="header-controls">
+            <nav id="site-nav" class="site-nav" aria-label="ページ内ナビゲーション"></nav>
+            <nav id="language-switch" class="language-switch" aria-label="言語" role="group">
+              <a href="?lang=ja" lang="ja">日本語</a>
+              <a href="?lang=en" lang="en">English</a>
+            </nav>
+          </div>
         </div>
       </header>
 
@@ -30,23 +37,23 @@
         <section id="works" class="works-section content-width" aria-labelledby="works-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">SELECTED WORKS</p>
-              <h2 id="works-title">代表作</h2>
+              <p class="eyebrow" data-i18n="worksEyebrow">SELECTED WORKS</p>
+              <h2 id="works-title" data-i18n="worksTitle">代表作</h2>
             </div>
             <p id="works-count" class="works-count" aria-live="polite"></p>
           </div>
           <div id="featured-list" class="project-grid"></div>
-          <p id="empty-state" class="empty-state" hidden>作品は準備中です。</p>
+          <p id="empty-state" class="empty-state" data-i18n="emptyState" hidden>作品は準備中です。</p>
         </section>
 
         <section id="code-section" class="content-width secondary-section" aria-labelledby="code-title" hidden>
           <div class="section-heading">
             <div>
               <p class="eyebrow">CODE &amp; TECHNOLOGY</p>
-              <h2 id="code-title">コードから見る実装</h2>
+              <h2 id="code-title" data-i18n="codeTitle">コードから見る実装</h2>
             </div>
           </div>
-          <p class="code-intro">制作物ごとに、課題・設計・技術選択・確認できている範囲をまとめました。コード例には実ソースの抜粋と読みどころを添えています。AIの実装支援を含む作品もあり、本人の担当範囲が資料で特定できない場合は単独実装と主張していません。TRIP QUESTは共有された説明から再構成した公開デモで、元ファイルではありません。作品本体のリンクや画像は、公開先と利用許諾を確認できたものだけを追加します。試作・架空デモには、その段階や制約を記載しています。</p>
+          <p class="code-intro" data-i18n="codeIntro">制作物ごとに、課題・設計・技術選択・確認できている範囲をまとめました。コード例には実ソースの抜粋と読みどころを添えています。AIの実装支援を含む作品もあり、本人の担当範囲が資料で特定できない場合は単独実装と主張していません。TRIP QUESTは共有された説明から再構成した公開デモで、元ファイルではありません。作品本体のリンクや画像は、公開先と利用許諾を確認できたものだけを追加します。試作・架空デモには、その段階や制約を記載しています。</p>
           <div id="code-samples" class="code-sample-grid"></div>
         </section>
 
@@ -54,7 +61,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">RESEARCH PLAN</p>
-              <h2 id="research-title">研究計画</h2>
+              <h2 id="research-title" data-i18n="researchTitle">研究計画</h2>
             </div>
           </div>
           <article id="research-card" class="research-card"></article>
@@ -64,7 +71,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">MORE WORKS</p>
-              <h2 id="other-title">その他の制作・活動</h2>
+              <h2 id="other-title" data-i18n="otherTitle">その他の制作・活動</h2>
             </div>
           </div>
           <div id="other-groups" class="other-groups"></div>
@@ -77,7 +84,7 @@
             <p class="footer-label">Rick Har</p>
             <nav id="contact-links" class="contact-links" aria-label="連絡先" hidden></nav>
           </div>
-          <a class="back-to-top" href="#top">先頭へ戻る <span aria-hidden="true">↑</span></a>
+          <a class="back-to-top" href="#top"><span data-i18n="backToTop">先頭へ戻る</span> <span aria-hidden="true">↑</span></a>
         </div>
       </footer>
     </div>
