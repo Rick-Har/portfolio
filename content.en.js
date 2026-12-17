@@ -515,11 +515,17 @@
   window.portfolioContentEn = Object.assign({}, source, {
     displayName: "Rick Har",
     affiliation: "",
+    focusAreas: [
+      "Data analysis & machine learning",
+      "User-facing prototypes & interface design",
+      "Planning & production coordination"
+    ],
     publicLinks: [
       { label: "GitHub profile", url: "https://github.com/Rick-Har" }
     ],
-    headline: "I find moments of uncertainty and use data and prototypes to make the next step clearer.",
-    introduction: "From pedestrian movement in Osaka and the way people watch short videos to the information needed to run a camp, I start with the same question: what would help someone take the next step with confidence? I turn that question into practical work, from storyboards to evaluation plans for footfall models.",
+    headline: "I use data and prototypes to make the next step clearer.",
+    introduction:
+      "I work on questions around how people move, learn, and coordinate events, using data analysis, user-facing prototypes, and production coordination. Each case study states my role and what has been verified.",
     featuredProjects: featuredProjects,
     codeSamples: codeSamples,
     research: research,

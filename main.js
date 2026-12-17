@@ -36,6 +36,9 @@
           navOther: "More work",
           languageLabel: "Language",
           contactLabel: "Contact",
+          focusAreasLabel: "Capabilities",
+          heroWorksLink: "Explore selected work",
+          heroProfileLink: "View GitHub profile",
           backToTop: "Back to top",
           worksEyebrow: "SELECTED WORKS",
           worksTitle: "Selected work",
@@ -69,6 +72,9 @@
           navOther: "その他の制作",
           languageLabel: "言語",
           contactLabel: "連絡先",
+          focusAreasLabel: "得意領域",
+          heroWorksLink: "代表作を見る",
+          heroProfileLink: "GitHubプロフィールを見る",
           backToTop: "先頭へ戻る",
           worksEyebrow: "SELECTED WORKS",
           worksTitle: "代表作",
@@ -263,6 +269,38 @@
     const description = document.getElementById("hero-description");
     description.textContent = headline && introduction ? introduction : "";
     description.hidden = !description.textContent;
+
+    const focusAreasContainer = document.getElementById("focus-areas");
+    const focusAreas = Array.isArray(content.focusAreas)
+      ? content.focusAreas.filter(function (area) {
+          return nonEmptyText(area);
+        })
+      : [];
+    focusAreasContainer.setAttribute("aria-label", ui.focusAreasLabel);
+    focusAreas.forEach(function (area) {
+      appendText(focusAreasContainer, "li", "", nonEmptyText(area));
+    });
+    focusAreasContainer.hidden = focusAreas.length === 0;
+
+    const actions = document.getElementById("hero-actions");
+    const worksLink = appendText(actions, "a", "hero-action hero-action-primary", ui.heroWorksLink);
+    worksLink.href = "#works";
+
+    const profile = validItems(content.publicLinks).find(function (item) {
+      return nonEmptyText(item.label) && validPublicUrl(item.url);
+    });
+    const profileUrl = profile ? validPublicUrl(profile.url) : "";
+    if (profileUrl) {
+      const profileLink = appendText(
+        actions,
+        "a",
+        "hero-action hero-action-secondary",
+        ui.heroProfileLink
+      );
+      profileLink.href = profileUrl;
+      profileLink.target = "_blank";
+      profileLink.rel = "noopener noreferrer";
+    }
   }
 
   function renderNavigation() {
