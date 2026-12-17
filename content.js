@@ -118,6 +118,7 @@ window.portfolioContent = {
       title: "最大55名規模を想定した合宿運営｜情報を一度の入力で共有する",
       label: "イベント運営・管理ツール設計 / 全体幹事",
       summary: "参加者向けのしおりと幹事の管理表を別々に更新すると、集合時刻や人数に食い違いが生まれます。そこで、情報の入力元を一つにまとめる15シート構成の管理ツールを設計しました。",
+      demoUrl: "https://rick-har.github.io/portfolio/projects/organizer-os/",
       caseStudy: [
         {
           label: "運営上の課題",
@@ -628,7 +629,8 @@ export const bookingSchema = z
       items: [
         {
           title: "天候に合わせた衣服の提案",
-          description: "Google Apps Scriptとスプレッドシートを使う自動化の仕組みを考え、22週間の開発工程を設計しました。"
+          description: "Google Apps Scriptとスプレッドシートを使う自動化の仕組みを考え、22週間の開発工程を設計しました。",
+          demoUrl: "https://rick-har.github.io/portfolio/projects/weather-outfit/"
         }
       ]
     },
@@ -670,7 +672,8 @@ export const bookingSchema = z
         },
         {
           title: "FocusLog 30%｜学習・習熟度トラッカー",
-          description: "教材を1冊に絞り、10分・3問・1段落などの「まず3割」の小さな着手、25字以内の1行誤答ログ、翌日の白紙再現をつなぐ学習支援HTMLです。色付き付箋と5段階の習熟度ルーブリックで進捗を整理します。学習成果を比較した実験ではありません。"
+          description: "教材を1冊に絞り、10分・3問・1段落などの「まず3割」の小さな着手、25字以内の1行誤答ログ、翌日の白紙再現をつなぐ学習支援HTMLです。色付き付箋と5段階の習熟度ルーブリックで進捗を整理します。学習成果を比較した実験ではありません。",
+          demoUrl: "https://rick-har.github.io/portfolio/projects/focuslog/"
         },
         {
           title: "Hourglass & RQ Gap Builder｜論文・企画構成ビルダー",

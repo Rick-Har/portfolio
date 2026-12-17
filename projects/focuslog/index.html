@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="小さな学習目標と1行のつまずきメモを試せるFocusLog 30%の公開デモです。">
+    <link rel="canonical" href="https://rick-har.github.io/portfolio/projects/focuslog/">
+    <link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/focuslog/">
+    <link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/focuslog/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/focuslog/">
+    <title>FocusLog 30% | 学習ログ</title>
+    <style>
+      :root { color-scheme: light; --ink: #172a3a; --muted: #64727c; --paper: #f7f4ed; --card: #fffefa; --line: #dedbd2; --teal: #176f73; --soft: #e4f0ed; --orange: #e6764b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; line-height: 1.65; }
+      a, button, input, select { font: inherit; }
+      a { color: var(--teal); }
+      button { min-height: 42px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--teal); color: white; cursor: pointer; font-weight: 800; }
+      button.secondary { border: 1px solid var(--line); background: white; color: var(--ink); }
+      :focus-visible { outline: 3px solid #e6a752; outline-offset: 3px; }
+      .shell { width: min(900px, calc(100% - 32px)); margin: 0 auto; }
+      header { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; }
+      .brand { color: var(--ink); font-weight: 900; text-decoration: none; }
+      .top-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: .9rem; }
+      .hero { padding: clamp(24px, 5vw, 46px); border-radius: 24px; background: #18243b; color: white; }
+      .eyebrow { margin: 0 0 8px; color: #f1c96e; font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; }
+      .hero p:last-child { max-width: 640px; color: #d9e0eb; }
+      .notice { display: inline-flex; padding: 6px 11px; border: 1px solid #7d8798; border-radius: 999px; font-size: .84rem; }
+      .columns { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; margin: 22px 0; }
+      .card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+      h2 { margin: 0 0 14px; font-size: 1.2rem; }
+      .field { display: grid; gap: 6px; margin: 13px 0; }
+      label { font-size: .9rem; font-weight: 750; }
+      input, select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #c9c9c0; border-radius: 10px; background: white; color: var(--ink); }
+      .counter, .muted { color: var(--muted); font-size: .84rem; }
+      .log-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+      .log-item { padding: 15px; border: 1px solid var(--line); border-left: 5px solid #e4b943; border-radius: 12px; background: white; }
+      .log-item.is-done { border-left-color: var(--teal); }
+      .log-item h3 { margin: 0; font-size: 1rem; }
+      .log-item p { margin: 6px 0 12px; color: var(--muted); overflow-wrap: anywhere; }
+      .log-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+      .status { padding: 4px 8px; border-radius: 999px; background: #fff1d2; color: #76520d; font-size: .78rem; font-weight: 800; }
+      .is-done .status { background: var(--soft); color: var(--teal); }
+      .footnote { color: var(--muted); font-size: .84rem; }
+      @media (max-width: 680px) { .columns { grid-template-columns: 1fr; } }
+      @media (max-width: 480px) { header { align-items: flex-start; flex-direction: column; } .shell { width: min(100% - 24px, 900px); } .card { padding: 15px; } .log-meta { align-items: flex-start; flex-direction: column; } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="../../?lang=ja">Rick Har / Portfolio</a>
+        <nav class="top-links" aria-label="言語とナビゲーション">
+          <a href="../../?lang=ja" data-i18n="back">ポートフォリオへ</a>
+          <a href="?lang=ja" lang="ja">日本語</a>
+          <a href="?lang=en" lang="en">English</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow">FOCUSLOG 30% · INTERACTIVE DEMO</p>
+          <h1 id="page-title" data-i18n="title">小さく始めて、明日の自分に渡す</h1>
+          <p data-i18n="intro">短い学習記録、1行のつまずきメモ、翌日の再現チェックを試せます。</p>
+          <span class="notice" data-i18n="notice">入力はこのページ内だけ · 保存されません</span>
+        </section>
+        <div class="columns">
+          <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title" data-i18n="newEntry">今日の小さな一歩</h2>
+            <form id="log-form">
+              <div class="field"><label for="topic" data-i18n="topicLabel">教材・テーマ</label><input id="topic" name="topic" required maxlength="60" placeholder="例：英文法"></div>
+              <div class="field"><label for="minutes" data-i18n="minutesLabel">取り組んだ時間（分）</label><input id="minutes" name="minutes" type="number" min="1" max="180" value="10" required></div>
+              <div class="field"><label for="note" data-i18n="noteLabel">つまずきを1行で（25字まで）</label><input id="note" name="note" maxlength="25" placeholder="例：比較級の than を忘れた"><span class="counter" id="note-count" aria-live="polite">0 / 25</span></div>
+              <div class="field"><label for="confidence" data-i18n="confidenceLabel">今の手応え</label><select id="confidence" name="confidence"><option value="1" data-i18n="level1">1 · まだ難しい</option><option value="2" data-i18n="level2">2 · 手がかりが必要</option><option value="3" data-i18n="level3">3 · 少し説明できる</option><option value="4" data-i18n="level4">4 · 自力で解ける</option><option value="5" data-i18n="level5">5 · 人に説明できる</option></select></div>
+              <button type="submit" data-i18n="add">記録を追加</button>
+            </form>
+          </section>
+          <section class="card" aria-labelledby="review-title">
+            <h2 id="review-title" data-i18n="reviews">翌日の再現チェック</h2>
+            <ul class="log-list" id="log-list" aria-live="polite"></ul>
+            <p class="footnote" data-i18n="privacy">表示例はサンプルです。入力はブラウザー内に保存・送信されず、ページを再読み込みすると初期状態に戻ります。</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        const language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "ja";
+        const copy = {
+          ja: { pageTitle: "FocusLog 30% | 学習ログ", back: "ポートフォリオへ", title: "小さく始めて、明日の自分に渡す", intro: "短い学習記録、1行のつまずきメモ、翌日の再現チェックを試せます。", notice: "入力はこのページ内だけ · 保存されません", newEntry: "今日の小さな一歩", topicLabel: "教材・テーマ", minutesLabel: "取り組んだ時間（分）", noteLabel: "つまずきを1行で（25字まで）", confidenceLabel: "今の手応え", level1: "1 · まだ難しい", level2: "2 · 手がかりが必要", level3: "3 · 少し説明できる", level4: "4 · 自力で解ける", level5: "5 · 人に説明できる", add: "記録を追加", reviews: "翌日の再現チェック", privacy: "表示例はサンプルです。入力はブラウザー内に保存・送信されず、ページを再読み込みすると初期状態に戻ります。", sampleTopic: "英文法：比較級", sampleNote: "than の後の形を確認", sample: "サンプル記録", pending: "明日、白紙から再現", done: "再現できた", markDone: "再現できた", markPending: "未完了に戻す", minutes: "分", noteEmpty: "つまずきメモなし", score: "手応え", added: "記録を追加しました。" },
+          en: { pageTitle: "FocusLog 30% | Study log", back: "Back to portfolio", title: "Start small. Leave a note for tomorrow.", intro: "Try a short study log, a one-line error note, and a next-day recall check.", notice: "Input stays on this page · Not saved", newEntry: "One small step today", topicLabel: "Study material or topic", minutesLabel: "Study time (minutes)", noteLabel: "One-line sticking point (up to 25 characters)", confidenceLabel: "How confident do you feel?", level1: "1 · Still difficult", level2: "2 · Need a hint", level3: "3 · Can explain a little", level4: "4 · Can solve independently", level5: "5 · Can explain to someone", add: "Add study log", reviews: "Recall check for tomorrow", privacy: "The example is fictional. Entries are not stored or sent; reloading resets this page.", sampleTopic: "English grammar: comparatives", sampleNote: "Check the form after “than”", sample: "Sample entry", pending: "Recall from a blank page tomorrow", done: "Recalled", markDone: "Mark recalled", markPending: "Mark incomplete", minutes: "min", noteEmpty: "No sticking point noted", score: "Confidence", added: "Study log added." }
+        };
+        const text = copy[language];
+        document.documentElement.lang = language;
+        document.title = text.pageTitle;
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+          const key = element.getAttribute("data-i18n");
+          if (text[key]) element.textContent = text[key];
+        });
+        document.querySelectorAll('a[href="../../?lang=ja"]').forEach(function (link) {
+          link.href = "../../?lang=" + language;
+        });
+        const form = document.getElementById("log-form");
+        const noteInput = document.getElementById("note");
+        const noteCount = document.getElementById("note-count");
+        const list = document.getElementById("log-list");
+        const logs = [{ topic: text.sampleTopic, minutes: 10, note: text.sampleNote, confidence: 2, sample: true, done: false }];
+        noteInput.addEventListener("input", function () {
+          noteCount.textContent = noteInput.value.length + " / 25";
+        });
+        function render() {
+          list.replaceChildren();
+          logs.forEach(function (log, index) {
+            const item = document.createElement("li");
+            item.className = "log-item" + (log.done ? " is-done" : "");
+            const title = document.createElement("h3");
+            title.textContent = log.topic;
+            item.appendChild(title);
+            const note = document.createElement("p");
+            note.textContent = log.note || text.noteEmpty;
+            item.appendChild(note);
+            const meta = document.createElement("div");
+            meta.className = "log-meta";
+            const details = document.createElement("span");
+            details.className = "muted";
+            details.textContent = log.minutes + " " + text.minutes + " · " + text.score + " " + log.confidence + "/5" + (log.sample ? " · " + text.sample : "");
+            meta.appendChild(details);
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "secondary";
+            button.textContent = log.done ? text.markPending : text.markDone;
+            button.setAttribute("aria-pressed", String(log.done));
+            button.addEventListener("click", function () {
+              logs[index].done = !logs[index].done;
+              render();
+            });
+            meta.appendChild(button);
+            item.appendChild(meta);
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = log.done ? text.done : text.pending;
+            item.appendChild(status);
+            list.appendChild(item);
+          });
+        }
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          logs.unshift({
+            topic: document.getElementById("topic").value.trim(),
+            minutes: Number(document.getElementById("minutes").value),
+            note: noteInput.value.trim(),
+            confidence: Number(document.getElementById("confidence").value),
+            sample: false,
+            done: false
+          });
+          form.reset();
+          document.getElementById("minutes").value = "10";
+          noteCount.textContent = "0 / 25";
+          render();
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>

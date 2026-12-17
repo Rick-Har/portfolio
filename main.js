@@ -553,6 +553,12 @@
         if (description) {
           appendText(entry, "p", "other-project-description", description);
         }
+        if (validPublicUrl(item.demoUrl)) {
+          const links = document.createElement("div");
+          links.className = "project-links";
+          appendExternalLink(links, item.demoUrl, ui.demoLink);
+          entry.appendChild(links);
+        }
         list.appendChild(entry);
       });
       disclosure.appendChild(list);

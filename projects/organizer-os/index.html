@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="合宿運営の受付・入金状況をサンプルデータで確認するOrganizer OSの公開デモです。">
+    <link rel="canonical" href="https://rick-har.github.io/portfolio/projects/organizer-os/">
+    <link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/organizer-os/">
+    <link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/organizer-os/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/organizer-os/">
+    <title>Organizer OS | 合宿運営デモ</title>
+    <style>
+      :root { color-scheme: light; --ink: #172a3a; --muted: #64727c; --paper: #f7f4ed; --card: #fffefa; --line: #dedbd2; --teal: #176f73; --soft: #e4f0ed; --orange: #e6764b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; line-height: 1.65; }
+      a, button { font: inherit; }
+      a { color: var(--teal); }
+      button { min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); cursor: pointer; font-weight: 750; }
+      button:hover { border-color: var(--teal); }
+      :focus-visible { outline: 3px solid #e6a752; outline-offset: 3px; }
+      .shell { width: min(1060px, calc(100% - 32px)); margin: 0 auto; }
+      header { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; }
+      .brand { color: var(--ink); font-weight: 900; text-decoration: none; }
+      .top-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: .9rem; }
+      .hero { padding: clamp(24px, 5vw, 48px); border-radius: 24px; background: var(--ink); color: white; }
+      .eyebrow { margin: 0 0 8px; color: #b6e2d9; font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.16; }
+      .hero p:last-child { max-width: 680px; color: #d7e1e4; }
+      .notice { display: inline-flex; gap: 8px; align-items: center; padding: 6px 11px; border: 1px solid #83949a; border-radius: 999px; font-size: .84rem; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr); gap: 18px; margin: 22px 0; }
+      .card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+      h2 { margin: 0 0 14px; font-size: 1.2rem; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; min-width: 540px; border-collapse: collapse; text-align: left; }
+      th, td { padding: 11px 9px; border-top: 1px solid var(--line); vertical-align: middle; }
+      th { color: var(--muted); font-size: .82rem; }
+      td small { display: block; color: var(--muted); }
+      .state-button[aria-pressed="true"] { border-color: var(--teal); background: var(--soft); color: #14585b; }
+      .metrics { display: grid; gap: 12px; }
+      .metric { padding: 14px; border-radius: 13px; background: var(--soft); }
+      .metric span { display: block; color: var(--muted); font-size: .86rem; }
+      .metric strong { display: block; font-size: 1.7rem; }
+      .reset { margin-top: 15px; }
+      .footnote { color: var(--muted); font-size: .86rem; }
+      @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+      @media (max-width: 480px) { header { align-items: flex-start; flex-direction: column; } .shell { width: min(100% - 24px, 1060px); } .card { padding: 15px; } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="../../?lang=ja">Rick Har / Portfolio</a>
+        <nav class="top-links" aria-label="言語とナビゲーション">
+          <a href="../../?lang=ja" data-i18n="back">ポートフォリオへ</a>
+          <a href="?lang=ja" lang="ja">日本語</a>
+          <a href="?lang=en" lang="en">English</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow">ORGANIZER OS · INTERACTIVE DEMO</p>
+          <h1 id="page-title" data-i18n="title">合宿運営を、一つの画面で確認</h1>
+          <p data-i18n="intro">受付と入金の状況を同じ名簿から確認する、操作用プロトタイプです。</p>
+          <span class="notice" data-i18n="notice">架空のサンプルデータ · 入力はこの画面だけ</span>
+        </section>
+        <div class="layout">
+          <section class="card" aria-labelledby="roster-title">
+            <h2 id="roster-title" data-i18n="roster">参加者一覧</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col" data-i18n="person">参加者</th><th scope="col" data-i18n="room">部屋</th><th scope="col" data-i18n="arrival">受付</th><th scope="col" data-i18n="payment">入金</th></tr></thead>
+                <tbody>
+                  <tr data-person data-index="0" data-arrived="false" data-paid="false"><td><strong class="person-name">参加者 A</strong><small data-i18n="sample">サンプル</small></td><td data-room="0">1号室</td><td><button class="state-button" data-toggle="arrived" type="button" aria-label="参加者 A：受付待ち">未受付</button></td><td><button class="state-button" data-toggle="paid" type="button" aria-label="参加者 A：入金未確認">未入金</button></td></tr>
+                  <tr data-person data-index="1" data-arrived="false" data-paid="true"><td><strong class="person-name">参加者 B</strong><small data-i18n="sample">サンプル</small></td><td data-room="0">1号室</td><td><button class="state-button" data-toggle="arrived" type="button" aria-label="参加者 B：受付待ち">未受付</button></td><td><button class="state-button" data-toggle="paid" type="button" aria-label="参加者 B：入金済み">入金済み</button></td></tr>
+                  <tr data-person data-index="2" data-arrived="true" data-paid="true"><td><strong class="person-name">参加者 C</strong><small data-i18n="sample">サンプル</small></td><td data-room="1">2号室</td><td><button class="state-button" data-toggle="arrived" type="button" aria-label="参加者 C：受付済み">受付済み</button></td><td><button class="state-button" data-toggle="paid" type="button" aria-label="参加者 C：入金済み">入金済み</button></td></tr>
+                  <tr data-person data-index="3" data-arrived="false" data-paid="false"><td><strong class="person-name">参加者 D</strong><small data-i18n="sample">サンプル</small></td><td data-room="1">2号室</td><td><button class="state-button" data-toggle="arrived" type="button" aria-label="参加者 D：受付待ち">未受付</button></td><td><button class="state-button" data-toggle="paid" type="button" aria-label="参加者 D：入金未確認">未入金</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <aside class="card" aria-labelledby="status-title">
+            <h2 id="status-title" data-i18n="status">当日の状況</h2>
+            <div class="metrics" aria-live="polite">
+              <div class="metric"><span data-i18n="checkedIn">受付済み</span><strong id="arrival-count">1 / 4</strong></div>
+              <div class="metric"><span data-i18n="paidCount">入金済み</span><strong id="payment-count">2 / 4</strong></div>
+            </div>
+            <button class="reset" id="reset-demo" type="button" data-i18n="reset">サンプル状態に戻す</button>
+            <p class="footnote" data-i18n="privacy">実際の合宿や参加者の情報ではありません。データは保存・送信されず、再読み込みで初期状態に戻ります。</p>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        const language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "ja";
+        const copy = {
+          ja: { pageTitle: "Organizer OS | 合宿運営デモ", back: "ポートフォリオへ", title: "合宿運営を、一つの画面で確認", intro: "受付と入金の状況を同じ名簿から確認する、操作用プロトタイプです。", notice: "架空のサンプルデータ · 入力はこの画面だけ", roster: "参加者一覧", person: "参加者", room: "部屋", arrival: "受付", payment: "入金", sample: "サンプル", status: "当日の状況", checkedIn: "受付済み", paidCount: "入金済み", reset: "サンプル状態に戻す", privacy: "実際の合宿や参加者の情報ではありません。データは保存・送信されず、再読み込みで初期状態に戻ります。", waiting: "未受付", arrived: "受付済み", unpaid: "未入金", paid: "入金済み", rooms: ["1号室", "2号室"], people: ["参加者 A", "参加者 B", "参加者 C", "参加者 D"], arrivalLabel: (name, state) => name + "：受付 " + state, paymentLabel: (name, state) => name + "：入金 " + state },
+          en: { pageTitle: "Organizer OS | Camp operations demo", back: "Back to portfolio", title: "One screen for camp operations", intro: "An interactive prototype for tracking check-in and payments from the same sample roster.", notice: "Fictional sample data · changes stay on this page", roster: "Sample roster", person: "Participant", room: "Room", arrival: "Check-in", payment: "Payment", sample: "Sample", status: "Event status", checkedIn: "Checked in", paidCount: "Paid", reset: "Reset sample state", privacy: "This is not real event or participant information. Data is not saved or sent; reloading restores the initial state.", waiting: "Waiting", arrived: "Checked in", unpaid: "Unpaid", paid: "Paid", rooms: ["Room 1", "Room 2"], people: ["Participant A", "Participant B", "Participant C", "Participant D"], arrivalLabel: (name, state) => name + " — check-in " + state, paymentLabel: (name, state) => name + " — payment " + state }
+        };
+        const text = copy[language];
+        document.documentElement.lang = language;
+        document.title = text.pageTitle;
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+          const key = element.getAttribute("data-i18n");
+          if (text[key]) element.textContent = text[key];
+        });
+        document.querySelectorAll('a[href="../../?lang=ja"]').forEach(function (link) {
+          link.href = "../../?lang=" + language;
+        });
+        const rows = Array.from(document.querySelectorAll("[data-person]"));
+        rows.forEach(function (row, index) {
+          row.querySelector(".person-name").textContent = text.people[index];
+          row.querySelector("[data-room]").textContent = text.rooms[Number(row.querySelector("[data-room]").dataset.room)];
+        });
+        function update() {
+          let arrivedCount = 0;
+          let paidCount = 0;
+          rows.forEach(function (row) {
+            const name = text.people[Number(row.dataset.index)];
+            if (row.dataset.arrived === "true") arrivedCount += 1;
+            if (row.dataset.paid === "true") paidCount += 1;
+            row.querySelectorAll("[data-toggle]").forEach(function (button) {
+              const kind = button.dataset.toggle;
+              const isActive = kind === "arrived" ? row.dataset.arrived === "true" : row.dataset.paid === "true";
+              button.textContent = kind === "arrived" ? (isActive ? text.arrived : text.waiting) : (isActive ? text.paid : text.unpaid);
+              button.setAttribute("aria-pressed", String(isActive));
+              button.setAttribute("aria-label", kind === "arrived" ? text.arrivalLabel(name, button.textContent) : text.paymentLabel(name, button.textContent));
+            });
+          });
+          document.getElementById("arrival-count").textContent = arrivedCount + " / " + rows.length;
+          document.getElementById("payment-count").textContent = paidCount + " / " + rows.length;
+        }
+        document.querySelectorAll("[data-toggle]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            const row = button.closest("[data-person]");
+            const key = button.dataset.toggle;
+            row.dataset[key] = String(row.dataset[key] !== "true");
+            update();
+          });
+        });
+        document.getElementById("reset-demo").addEventListener("click", function () {
+          rows.forEach(function (row, index) {
+            row.dataset.arrived = index === 2 ? "true" : "false";
+            row.dataset.paid = index === 1 || index === 2 ? "true" : "false";
+          });
+          update();
+        });
+        update();
+      })();
+    </script>
+  </body>
+</html>

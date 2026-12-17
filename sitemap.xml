@@ -13,4 +13,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/"/>
   </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/organizer-os/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/organizer-os/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/organizer-os/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/organizer-os/"/>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/organizer-os/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/organizer-os/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/organizer-os/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/organizer-os/"/>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/focuslog/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/focuslog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/focuslog/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/focuslog/"/>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/focuslog/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/focuslog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/focuslog/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/focuslog/"/>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/weather-outfit/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/weather-outfit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/weather-outfit/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/weather-outfit/"/>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/weather-outfit/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/weather-outfit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/weather-outfit/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/weather-outfit/"/>
+  </url>
 </urlset>
