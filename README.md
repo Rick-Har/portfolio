@@ -6,7 +6,7 @@ A bilingual portfolio about making the next step clearer through data, research,
 
 - **Live site:** <https://rick-har.github.io/portfolio/>
 - **English version:** <https://rick-har.github.io/portfolio/?lang=en>
-- **Selected work:** urban-flow simulations, research plans, and browser-based prototypes. Each project distinguishes verified work from plans, prototypes, and unverified outcomes.
+- **Selected work:** three featured projects appear first, with the remaining case studies below. The portfolio distinguishes verified work from plans, prototypes, and unverified outcomes.
 - **TRIP QUEST:** [public demo](https://rick-har.github.io/portfolio/projects/trip-quest/) and [demo source](https://github.com/Rick-Har/portfolio/blob/rikunoru-japanese-portfolio-website/projects/trip-quest/index.html). The public demo is a separate rebuild; the original file with personal itinerary presets is not published.
 - **Automated checks:** the GitHub Actions workflow checks JavaScript syntax, local links, sitemap structure, and basic accessibility markup on pushes and pull requests.
 
@@ -14,7 +14,7 @@ A bilingual portfolio about making the next step clearer through data, research,
 
 ## 掲載内容の更新
 
-日本語のプロフィール、代表作、ケーススタディ、研究計画、その他の活動は `content.js` にまとめています。英語の同等内容は `content.en.js` にあり、表示項目や順番を同期してください。画面の固定ラベルと翻訳処理は `main.js`、レイアウトは `style.css` で管理します。代表作を追加する場合は両方のデータへ、確認できる役割・成果・使用技術だけを記載してください。
+日本語のプロフィール、代表作、ケーススタディ、研究計画、その他の活動は `content.js` にまとめています。英語の同等内容は `content.en.js` にあり、表示項目や順番を同期してください。代表作の先頭3件をメインで紹介し、4件目以降は「追加の代表作」に掲載します。画面の固定ラベルと翻訳処理は `main.js`、レイアウトは `style.css` で管理します。代表作を追加する場合は両方のデータへ、確認できる役割・成果・使用技術だけを記載してください。
 
 ```js
 {

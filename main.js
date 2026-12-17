@@ -39,6 +39,7 @@
           backToTop: "Back to top",
           worksEyebrow: "SELECTED WORKS",
           worksTitle: "Selected work",
+          additionalProjectsTitle: "More selected work",
           emptyState: "No projects are listed yet.",
           codeTitle: "Implementation through code",
           codeIntro:
@@ -71,6 +72,7 @@
           backToTop: "先頭へ戻る",
           worksEyebrow: "SELECTED WORKS",
           worksTitle: "代表作",
+          additionalProjectsTitle: "追加の代表作",
           emptyState: "作品は準備中です。",
           codeTitle: "コードから見る実装",
           codeIntro:
@@ -94,6 +96,7 @@
     skipLink: ui.skipLink,
     worksEyebrow: ui.worksEyebrow,
     worksTitle: ui.worksTitle,
+    additionalProjectsTitle: ui.additionalProjectsTitle,
     emptyState: ui.emptyState,
     codeTitle: ui.codeTitle,
     codeIntro: ui.codeIntro,
@@ -288,7 +291,12 @@
 
   function renderFeaturedProjects() {
     const list = document.getElementById("featured-list");
+    const additionalList = document.getElementById("additional-featured-list");
+    const additionalSection = document.getElementById("additional-projects");
     const emptyState = document.getElementById("empty-state");
+    const featuredLimit = 3;
+    const primaryProjects = featuredProjects.slice(0, featuredLimit);
+    const additionalProjects = featuredProjects.slice(featuredLimit);
     const totalCount =
       featuredProjects.length +
       (research && nonEmptyText(research.title) ? 1 : 0) +
@@ -298,14 +306,23 @@
 
     if (featuredProjects.length) {
       document.getElementById("works-count").textContent =
-        String(featuredProjects.length).padStart(2, "0") + " FEATURED";
-      featuredProjects.forEach(function (project, index) {
+        String(primaryProjects.length).padStart(2, "0") + " FEATURED";
+      primaryProjects.forEach(function (project, index) {
         list.appendChild(createProjectCard(project, index));
       });
     } else {
       list.hidden = true;
       document.getElementById("works-count").textContent = "";
       emptyState.hidden = totalCount !== 0;
+    }
+
+    if (additionalProjects.length) {
+      additionalSection.hidden = false;
+      additionalProjects.forEach(function (project, index) {
+        additionalList.appendChild(
+          createProjectCard(project, featuredLimit + index)
+        );
+      });
     }
   }
 

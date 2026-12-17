@@ -38,9 +38,9 @@
       }
     </script>
     <title>Rick Har | ポートフォリオ</title>
-    <link rel="stylesheet" href="./style.css?v=7">
+    <link rel="stylesheet" href="./style.css?v=8">
     <script src="./content.js?v=9" defer></script>
-    <script src="./main.js?v=11" defer></script>
+    <script src="./main.js?v=12" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skipLink">本文へ移動</a>
@@ -74,6 +74,15 @@
             <p id="works-count" class="works-count" aria-live="polite"></p>
           </div>
           <div id="featured-list" class="project-grid"></div>
+          <div id="additional-projects" class="additional-projects" hidden>
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">MORE SELECTED WORK</p>
+                <h3 id="additional-projects-title" data-i18n="additionalProjectsTitle">追加の代表作</h3>
+              </div>
+            </div>
+            <div id="additional-featured-list" class="project-grid"></div>
+          </div>
           <p id="empty-state" class="empty-state" data-i18n="emptyState" hidden>作品は準備中です。</p>
           <noscript><p class="noscript-notice">作品一覧の表示にはJavaScriptが必要です。ブラウザーのJavaScriptを有効にしてご覧ください。</p></noscript>
         </section>
