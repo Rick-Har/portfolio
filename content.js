@@ -4,7 +4,9 @@ window.portfolioContent = {
   affiliation: "",
   headline: "人が迷う場面を見つけ、データと試作で次の一歩をつくる。",
   introduction: "大阪の街を歩く人の流れ、短い映像を見る人の目線、合宿に参加する人が必要とする情報。分野が変わっても、まず考えるのは「次の一歩を踏み出すときに、何がわかれば動きやすいか」です。映像の絵コンテから人流予測の検証手順まで、考えたことを形にしています。",
-  publicLinks: [],
+  publicLinks: [
+    { label: "GitHub", url: "https://github.com/Rick-Har" }
+  ],
   featuredProjects: [
     {
       title: "UMEDA FLOW｜大阪駅北側を舞台にした3Dゲーム",
@@ -147,6 +149,7 @@ window.portfolioContent = {
       label: "単一HTML / 元ファイル確認・公開デモは別実装",
       summary: "元の単一HTMLを確認し、行程・雨天代替・予算・発見ミッション・印刷用しおりなどの機能を照合しました。公開中のリンクは、個別の旅程データを含む元ファイルではなく、機能説明をもとに作り直した別デモです。",
       demoUrl: "https://rick-har.github.io/portfolio/projects/trip-quest/",
+      sourceUrl: "https://github.com/Rick-Har/portfolio/blob/rikunoru-japanese-portfolio-website/projects/trip-quest/index.html",
       caseStudy: [
         {
           label: "元ファイルで確認した機能",

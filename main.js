@@ -5,7 +5,7 @@
   const mainScriptUrl = document.currentScript.src;
   if (language === "en" && !window.portfolioContentEn) {
     const englishContentScript = document.createElement("script");
-    englishContentScript.src = "./content.en.js?v=1";
+    englishContentScript.src = "./content.en.js?v=2";
     englishContentScript.addEventListener("load", function () {
       const rerenderScript = document.createElement("script");
       rerenderScript.src = mainScriptUrl;

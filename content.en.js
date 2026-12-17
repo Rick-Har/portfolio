@@ -515,6 +515,9 @@
   window.portfolioContentEn = Object.assign({}, source, {
     displayName: "Rick Har",
     affiliation: "",
+    publicLinks: [
+      { label: "GitHub profile", url: "https://github.com/Rick-Har" }
+    ],
     headline: "I find moments of uncertainty and use data and prototypes to make the next step clearer.",
     introduction: "From pedestrian movement in Osaka and the way people watch short videos to the information needed to run a camp, I start with the same question: what would help someone take the next step with confidence? I turn that question into practical work, from storyboards to evaluation plans for footfall models.",
     featuredProjects: featuredProjects,
