@@ -164,6 +164,8 @@
       appendText(article, "p", "project-summary", summary);
     }
 
+    renderCaseStudy(article, project.caseStudy);
+
     const image = validImage(project.image);
     if (image) {
       const figure = document.createElement("figure");
@@ -180,6 +182,33 @@
     renderTechnologies(article, project.technologies);
     renderProjectLinks(article, project);
     return article;
+  }
+
+  function renderCaseStudy(parent, sections) {
+    const items = validItems(sections).filter(function (section) {
+      return nonEmptyText(section.label) && nonEmptyText(section.text);
+    });
+    if (!items.length) {
+      return;
+    }
+
+    const disclosure = document.createElement("details");
+    disclosure.className = "case-study";
+    const summary = document.createElement("summary");
+    summary.textContent = "制作の詳しい内容を見る";
+    disclosure.appendChild(summary);
+
+    const content = document.createElement("div");
+    content.className = "case-study-content";
+    items.forEach(function (item) {
+      const section = document.createElement("section");
+      section.className = "case-study-item";
+      appendText(section, "h4", "case-study-label", nonEmptyText(item.label));
+      appendText(section, "p", "case-study-text", nonEmptyText(item.text));
+      content.appendChild(section);
+    });
+    disclosure.appendChild(content);
+    parent.appendChild(disclosure);
   }
 
   function renderDetails(parent, details) {
@@ -285,6 +314,23 @@
       pre.appendChild(code);
       disclosure.appendChild(pre);
       card.appendChild(disclosure);
+
+      const readingGuide = Array.isArray(sample.readingGuide)
+        ? sample.readingGuide.filter(function (item) {
+            return nonEmptyText(item);
+          })
+        : [];
+      if (readingGuide.length) {
+        const guide = document.createElement("div");
+        guide.className = "code-reading-guide";
+        appendText(guide, "h4", "code-reading-title", "コードの読みどころ");
+        const list = document.createElement("ul");
+        readingGuide.forEach(function (point) {
+          appendText(list, "li", "", nonEmptyText(point));
+        });
+        guide.appendChild(list);
+        card.appendChild(guide);
+      }
 
       const note = nonEmptyText(sample.note);
       if (note) {
