@@ -1,14 +1,29 @@
-# Rick Har｜ポートフォリオ
+# Rick Har｜迷いを、次の一歩へ。
+
+課題を見つけ、データと試作で「どうすれば動き出しやすくなるか」を形にするポートフォリオです。街の人流、学び、旅、イベント運営など、日常の小さな迷いを扱っています。
+
+[日本語のポートフォリオ](https://rick-har.github.io/portfolio/) · [English version](https://rick-har.github.io/portfolio/?lang=en)
+
+## まずは、触ってみる
+
+読む前に操作できるデモを用意しました。すべてサンプル用の試作で、実際の参加者情報や外部サービスには接続しません。
+
+| デモ | できること |
+|---|---|
+| [TRIP QUEST](https://rick-har.github.io/portfolio/projects/trip-quest/) | 旅程・予算・発見ミッションを組み合わせた旅のしおりを試す |
+| [Organizer OS](https://rick-har.github.io/portfolio/projects/organizer-os/) | 架空の参加者で合宿の受付・入金状況を切り替える |
+| [FocusLog 30%](https://rick-har.github.io/portfolio/projects/focuslog/) | 小さな学習記録と翌日の再現チェックを体験する |
+| [天候連動コーデ提案](https://rick-har.github.io/portfolio/projects/weather-outfit/) | 気温・湿度・雨を入力し、ルールに基づく服装案を見る |
 
 ## English summary
 
-A bilingual portfolio about making the next step clearer through data, research, and prototypes.
+A bilingual portfolio about turning moments of uncertainty into a clearer next step through data, research, and small interactive prototypes.
 
-- **Live site:** <https://rick-har.github.io/portfolio/>
-- **English version:** <https://rick-har.github.io/portfolio/?lang=en>
-- **Selected work:** three featured projects appear first, with the remaining case studies below. The portfolio distinguishes verified work from plans, prototypes, and unverified outcomes.
-- **TRIP QUEST:** [public demo](https://rick-har.github.io/portfolio/projects/trip-quest/) and [demo source](https://github.com/Rick-Har/portfolio/blob/rikunoru-japanese-portfolio-website/projects/trip-quest/index.html). The public demo is a separate rebuild; the original file with personal itinerary presets is not published.
-- **Automated checks:** the GitHub Actions workflow checks JavaScript syntax, local links, sitemap structure, and basic accessibility markup on pushes and pull requests.
+- **Explore:** [Japanese portfolio](https://rick-har.github.io/portfolio/) · [English version](https://rick-har.github.io/portfolio/?lang=en)
+- **Try it:** [TRIP QUEST](https://rick-har.github.io/portfolio/projects/trip-quest/), [Organizer OS](https://rick-har.github.io/portfolio/projects/organizer-os/), [FocusLog 30%](https://rick-har.github.io/portfolio/projects/focuslog/), and [weather outfit guide](https://rick-har.github.io/portfolio/projects/weather-outfit/).
+- **Selected work:** three projects lead the portfolio; additional case studies, code excerpts, and a research plan follow. Work is clearly labeled as verified, planned, or prototyped.
+- **Trust:** demos use fictional/sample data or manual inputs. They do not connect to personal records or external services.
+- **Build:** static GitHub Pages site with automated checks for JavaScript, local links, sitemap structure, and basic accessibility markup.
 
 ビルド工程を使わない、GitHub Pages 向けの日本語・英語対応静的サイトです。初期表示は日本語で、ヘッダーから切り替えられます。英語表示は `?lang=en`、日本語表示は `?lang=ja` をURLに付けて共有できます。`index.html` をブラウザーで開くか、ルートで静的サーバーを起動してプレビューできます。
 
@@ -47,6 +62,14 @@ A bilingual portfolio about making the next step clearer through data, research,
 `projects/trip-quest/index.html` は、ローカルで確認した元作品の機能を参考に、公開用に別実装したデモです。元HTMLには個別の旅行・合宿の旅程プリセットが含まれ、複数箇所でテンプレート文字列を `innerHTML` に挿入しています。個別データを除き、ユーザー入力を含む表示経路の安全性を確認するまでは原本を公開しません。公開デモは元ファイルそのものではありません。
 
 デモはローカルで `index.html` を開いて動作します。GitHub Pagesでは `https://rick-har.github.io/portfolio/projects/trip-quest/` で表示できます。入力内容はブラウザーのLocalStorageに保存され、外部APIやサーバーには送信しません。
+
+## 追加デモ
+
+以下は作品の考え方を体験できる公開用プロトタイプで、元の運用システムや検証済み成果を示すものではありません。個人情報・実データは使わず、外部APIにも接続しません。
+
+- [合宿 Organizer OS](https://rick-har.github.io/portfolio/projects/organizer-os/)：架空の参加者サンプルで受付・入金状況を切り替えます。入力はページ内だけで、再読み込みすると初期状態に戻ります。
+- [FocusLog 30%](https://rick-har.github.io/portfolio/projects/focuslog/)：学習記録と1行メモを追加し、翌日の再現チェックを試せます。入力はページ内だけで、保存や送信はされません。
+- [天候連動コーデ提案](https://rick-har.github.io/portfolio/projects/weather-outfit/)：気温・湿度・雨を手入力し、ルールに基づく服装案を確認できます。天気APIには接続していません。
 
 ## ローカル確認
 
