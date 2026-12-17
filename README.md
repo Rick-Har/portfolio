@@ -1,5 +1,15 @@
 # Rick Har｜ポートフォリオ
 
+## English summary
+
+A bilingual portfolio about making the next step clearer through data, research, and prototypes.
+
+- **Live site:** <https://rick-har.github.io/portfolio/>
+- **English version:** <https://rick-har.github.io/portfolio/?lang=en>
+- **Selected work:** urban-flow simulations, research plans, and browser-based prototypes. Each project distinguishes verified work from plans, prototypes, and unverified outcomes.
+- **TRIP QUEST:** [public demo](https://rick-har.github.io/portfolio/projects/trip-quest/) and [demo source](https://github.com/Rick-Har/portfolio/blob/rikunoru-japanese-portfolio-website/projects/trip-quest/index.html). The public demo is a separate rebuild; the original file with personal itinerary presets is not published.
+- **Automated checks:** the GitHub Actions workflow checks JavaScript syntax, local links, sitemap structure, and basic accessibility markup on pushes and pull requests.
+
 ビルド工程を使わない、GitHub Pages 向けの日本語・英語対応静的サイトです。初期表示は日本語で、ヘッダーから切り替えられます。英語表示は `?lang=en`、日本語表示は `?lang=ja` をURLに付けて共有できます。`index.html` をブラウザーで開くか、ルートで静的サーバーを起動してプレビューできます。
 
 ## 掲載内容の更新
@@ -45,6 +55,10 @@ python -m http.server 8000
 ```
 
 `http://localhost:8000` と `http://localhost:8000/?lang=en` を開き、日本語・英語の表示、幅375pxと1280pxでの横スクロールや文字の重なり、キーボードフォーカスを確認します。作品データが空、1件、複数件の場合も表示を確認してください。確認用データを使った場合は、最後に内容データを元に戻します。
+
+## 自動チェック
+
+ローカルでは Python と Node.js 20 以降を用意し、`python scripts/check_portfolio.py` を実行します。Node.js がない環境では `python scripts/check_portfolio.py --skip-js` で静的チェックだけ実行できます。GitHub ActionsではJavaScriptの構文、HTMLのローカルリンク、サイトマップ、および画像の代替テキスト・フォームラベル・リンク名などの基本的なアクセシビリティ項目を確認します。これは静的チェックであり、スクリーンリーダーや実ブラウザーを使った完全なアクセシビリティ監査の代わりではありません。
 
 検索・共有向けに、言語ごとのcanonicalと日本語・英語のhreflang、sitemap、robots.txt、Open Graph/Twitter Card、WebSite構造化データを設定しています。`og-image.png` は外部素材を使わずに作成した1200×630の共有用画像です。言語切り替え後はページタイトルと共有用の説明・URLも表示言語に合わせて更新します。英語データは英語表示時だけ読み込みます。HTMLには日本語の見出し・紹介文を初期表示し、JavaScriptが無効な場合は作品一覧の表示に必要な案内を出します。
 
