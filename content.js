@@ -3,7 +3,7 @@ window.portfolioContent = {
   displayName: "Rick Har",
   affiliation: "",
   focusAreas: ["データ分析・機械学習", "ユーザー向け試作・UI設計", "企画・制作進行"],
-  headline: "データと試作で、課題を次の一歩へ。",
+  headline: "データと試作で、次の一歩をわかりやすく。",
   introduction: "人の動きや学び、イベント運営の課題に、データ分析・ユーザー向け試作・制作進行で取り組んでいます。ケーススタディでは、担当範囲と確認できていることを明記しています。",
   publicLinks: [
     { label: "GitHub", url: "https://github.com/Rick-Har" }
