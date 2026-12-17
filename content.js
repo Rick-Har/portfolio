@@ -143,6 +143,27 @@ window.portfolioContent = {
       technologies: ["Google Sheets", "HTML", "Tailwind CSS", "JavaScript", "運営設計"]
     },
     {
+      title: "TRIP QUEST｜旅の計画と発見をつなぐ公開デモ",
+      label: "単一HTML / 説明内容から再構成したデモ",
+      summary: "行程・雨の日の代替案・予算・優先したいおみやげをまとめ、旅先での発見をボードゲーム風に記録するブラウザー内デモです。",
+      demoUrl: "https://rikunoru.github.io/portfolio/projects/trip-quest/",
+      caseStudy: [
+        {
+          label: "できること",
+          text: "行程の追加・編集、雨の日の代替案、予算項目と優先おみやげの管理、サイコロと発見カードによるボード進行、A4印刷に対応しています。初期表示の行程・金額は操作確認用のサンプルです。"
+        },
+        {
+          label: "実装とデータの扱い",
+          text: "HTML・CSS・JavaScriptだけの単一ファイルで、入力データはブラウザーのLocalStorageに保存します。外部APIやサーバーには接続せず、入力した内容はこの端末のブラウザー内にとどまります。"
+        },
+        {
+          label: "元ファイルとの関係",
+          text: "Google Drive連携が利用できず、元のHTMLファイルを確認できなかったため、会話で共有された機能説明をもとに新しく再構成した公開デモです。元作品のファイルや画面をそのまま掲載したものではありません。"
+        }
+      ],
+      technologies: ["HTML", "CSS", "JavaScript", "LocalStorage", "印刷レイアウト"]
+    },
+    {
       title: "大阪駅周辺 紅葉まつり｜架空イベントの予約・運営Webデモ",
       label: "Full-stack Web / 架空イベントの試作",
       summary: "六つの会場の状況確認から、日時指定の入場予約・照会・取消・受付までを体験できるデモです。実在イベントの情報や販売サービスではありません。",

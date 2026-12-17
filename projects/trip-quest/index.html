@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="description" content="旅程・予算・雨の日の代替案・おみやげ候補をまとめる、TRIP QUESTの公開デモです。">
+    <title>TRIP QUEST | 旅の計画と発見</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172a3a;
+        --muted: #64727c;
+        --paper: #f7f4ed;
+        --card: #fffefa;
+        --line: #dedbd2;
+        --blue: #176f73;
+        --blue-light: #e4f0ed;
+        --orange: #e6764b;
+        --yellow: #f3cf72;
+        --shadow: 0 16px 42px rgba(23, 42, 58, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 8% 2%, rgba(243, 207, 114, 0.24), transparent 25rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        line-height: 1.65;
+      }
+
+      a { color: inherit; }
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+
+      .page-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+      .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 900; letter-spacing: 0.04em; }
+      .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--ink); color: white; }
+      .top-actions { display: flex; gap: 10px; align-items: center; }
+
+      .button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--ink);
+        font-weight: 750;
+        text-decoration: none;
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+
+      .button:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(23, 42, 58, 0.1); }
+      .button-primary { border-color: var(--blue); background: var(--blue); color: white; }
+      .button-soft { border-color: transparent; background: var(--blue-light); color: var(--blue); }
+      .button-danger { color: #9c3e2d; }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(26px, 5vw, 58px);
+        border-radius: 30px;
+        background: var(--ink);
+        color: white;
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -54px;
+        bottom: -134px;
+        width: 330px;
+        height: 330px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        box-shadow: 0 0 0 34px rgba(255, 255, 255, 0.04), 0 0 0 68px rgba(255, 255, 255, 0.04);
+        content: "";
+        pointer-events: none;
+      }
+
+      .eyebrow { margin: 0 0 10px; color: var(--yellow); font-size: 0.78rem; font-weight: 850; letter-spacing: 0.16em; text-transform: uppercase; }
+      h1 { max-width: 760px; margin: 0; font-size: clamp(2rem, 5.3vw, 4rem); line-height: 1.12; letter-spacing: -0.045em; }
+      .hero-copy { max-width: 680px; margin: 18px 0 0; color: #d7e1e4; }
+      .demo-notice { display: inline-flex; gap: 8px; align-items: center; margin-top: 24px; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px; color: #eef4ed; font-size: 0.85rem; }
+      .demo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+
+      .trip-settings { display: grid; grid-template-columns: minmax(0, 1fr) 220px 220px; gap: 14px; align-items: end; margin: 22px 0; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+      .field { display: grid; gap: 6px; min-width: 0; }
+      .field label, .field-label { color: var(--muted); font-size: 0.82rem; font-weight: 800; }
+      input, select {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 11px;
+        border: 1px solid #c9c9c0;
+        border-radius: 10px;
+        background: white;
+        color: var(--ink);
+      }
+
+      input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+        outline: 3px solid #f0ad57;
+        outline-offset: 3px;
+      }
+
+      .section { margin: 38px 0; }
+      .section-heading { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 16px; }
+      .section-kicker { margin: 0; color: var(--blue); font-size: 0.76rem; font-weight: 900; letter-spacing: 0.15em; }
+      h2 { margin: 3px 0 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -0.03em; }
+      .section-aside { margin: 0; color: var(--muted); font-size: 0.88rem; }
+      .card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 8px 25px rgba(23, 42, 58, 0.04); }
+
+      .itinerary-list { display: grid; gap: 12px; }
+      .stop-card { display: grid; grid-template-columns: 90px minmax(130px, 0.8fr) minmax(170px, 1.2fr) minmax(170px, 1.2fr) auto; gap: 12px; align-items: end; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+      .stop-card .field label { font-size: 0.75rem; }
+      .stop-card input { min-height: 41px; font-size: 0.9rem; }
+      .remove-stop { min-width: 42px; min-height: 41px; padding: 6px; }
+      .itinerary-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 15px; }
+
+      .columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 18px; }
+      .budget-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+      .metric { padding: 13px 15px; border-radius: 14px; background: var(--blue-light); }
+      .metric span { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 750; }
+      .metric strong { display: block; margin-top: 3px; font-size: 1.35rem; }
+      .budget-track { height: 11px; overflow: hidden; margin: 12px 0 6px; border-radius: 99px; background: #e9e5db; }
+      .budget-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--orange); transition: width 180ms ease; }
+      .budget-track span.within-budget { background: var(--blue); }
+      .budget-label { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+
+      .budget-list { display: grid; gap: 8px; margin-top: 16px; }
+      .budget-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #ece9e2; }
+      .budget-item-name { min-width: 0; overflow-wrap: anywhere; font-weight: 750; }
+      .budget-item-meta { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+      .priority-badge { padding: 3px 8px; border-radius: 999px; background: #fff1dc; color: #8d5218; font-size: 0.72rem; font-weight: 800; }
+      .budget-value { white-space: nowrap; font-weight: 850; }
+      .budget-remove { min-height: 34px; padding: 5px 9px; font-size: 0.78rem; }
+      .budget-form { display: grid; grid-template-columns: minmax(0, 1fr) 125px; gap: 10px; margin-top: 17px; }
+      .budget-form .field:first-child { grid-column: 1 / -1; }
+      .budget-form .field:nth-child(4) { grid-column: 1 / -1; }
+      .check-row { display: flex; gap: 8px; align-items: center; min-height: 42px; color: var(--ink); font-size: 0.88rem; font-weight: 700; }
+      .check-row input { width: 18px; min-height: 18px; height: 18px; accent-color: var(--blue); }
+      .budget-form button { grid-column: 1 / -1; }
+
+      .quest-card { display: grid; gap: 17px; }
+      .quest-status { display: flex; flex-wrap: wrap; gap: 9px; }
+      .quest-pill { padding: 6px 10px; border-radius: 999px; background: var(--blue-light); color: var(--blue); font-size: 0.8rem; font-weight: 850; }
+      .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px; border-radius: 16px; background: #f0ede5; }
+      .board-tile { position: relative; display: grid; min-height: 65px; place-items: center; border: 1px solid #ddd7ca; border-radius: 12px; background: #fffefa; color: var(--muted); font-size: 0.75rem; text-align: center; }
+      .board-tile.is-player { border-color: var(--orange); background: #fff0e8; color: #9b492d; font-weight: 900; }
+      .player-token { display: block; font-size: 1.1rem; line-height: 1; }
+      .quest-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+      .card-result { min-height: 92px; padding: 14px; border: 1px dashed #c9c4b8; border-radius: 14px; background: #fffdf6; }
+      .card-result strong { display: block; color: var(--blue); }
+      .card-result p { margin: 5px 0 0; color: var(--muted); font-size: 0.9rem; }
+      .quest-log { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.84rem; }
+
+      .save-status { min-height: 1.6em; margin: 12px 0 0; color: var(--muted); font-size: 0.82rem; }
+      .footer { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin: 44px 0 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.83rem; }
+      .footer p { margin: 0; }
+      .footer a { color: var(--blue); font-weight: 800; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+      @media (max-width: 850px) {
+        .trip-settings { grid-template-columns: 1fr 1fr; }
+        .trip-settings .field:first-child { grid-column: 1 / -1; }
+        .stop-card { grid-template-columns: 90px 1fr 1fr; }
+        .stop-card .field:nth-child(4) { grid-column: 2 / 4; }
+        .remove-stop { grid-column: 1; grid-row: 2; }
+        .columns { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 560px) {
+        .page-shell { width: min(100% - 24px, 1120px); }
+        .topbar { padding: 15px 0; }
+        .top-actions .button { min-height: 38px; padding: 7px 10px; font-size: 0.82rem; }
+        .hero { border-radius: 22px; }
+        .hero::after { right: -180px; }
+        .trip-settings { gap: 10px; padding: 14px; }
+        .section { margin: 30px 0; }
+        .section-heading { align-items: start; flex-direction: column; gap: 5px; }
+        .card { padding: 15px; }
+        .stop-card { grid-template-columns: 1fr 1fr; gap: 9px; }
+        .stop-card .field:nth-child(4) { grid-column: 1 / -1; }
+        .remove-stop { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+        .itinerary-actions { align-items: stretch; flex-direction: column; }
+        .itinerary-actions .button { width: 100%; }
+        .budget-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+        .budget-row .priority-badge { grid-column: 1; grid-row: 2; justify-self: start; }
+        .budget-row .budget-value { grid-column: 2; grid-row: 1 / 3; }
+        .budget-remove { grid-column: 3; grid-row: 1 / 3; }
+        .budget-form { grid-template-columns: minmax(0, 1fr) 105px; }
+        .board { gap: 6px; padding: 8px; }
+        .board-tile { min-height: 58px; font-size: 0.68rem; }
+        .footer { align-items: start; flex-direction: column; }
+      }
+
+      @media (max-width: 360px) {
+        .top-actions .button { padding-inline: 8px; }
+        .budget-form { grid-template-columns: 1fr; }
+        .budget-form .field,
+        .budget-form .field:first-child,
+        .budget-form .field:nth-child(4),
+        .budget-form button { grid-column: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      }
+
+      @media print {
+        @page { size: A4 portrait; margin: 14mm; }
+        body { background: white; font-size: 10pt; }
+        .page-shell { width: 100%; }
+        .topbar, .top-actions, .demo-notice, .itinerary-actions, .budget-form,
+        .quest-actions, .save-status, .footer a, .remove-stop { display: none !important; }
+        .hero { padding: 18px; border: 1px solid #777; background: white; color: var(--ink); box-shadow: none; }
+        .hero::after { display: none; }
+        .hero-copy, .section-aside { color: #444; }
+        .eyebrow { color: var(--blue); }
+        .trip-settings, .card { break-inside: avoid; box-shadow: none; }
+        .section { margin: 18px 0; }
+        .columns { grid-template-columns: 1fr 1fr; }
+        .stop-card { grid-template-columns: 70px 1fr 1fr 1fr; }
+        .board-tile { min-height: 44px; }
+        .footer { margin-top: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="TRIP QUEST トップ">
+          <span class="brand-mark" aria-hidden="true">TQ</span>
+          <span>TRIP QUEST</span>
+        </a>
+        <div class="top-actions">
+          <a class="button" href="../../">ポートフォリオへ</a>
+          <button class="button button-primary" id="print-button" type="button">旅のしおりを印刷</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="page-title">
+          <p class="eyebrow">PLAN · DISCOVER · PLAY</p>
+          <h1 id="page-title">旅の予定が、<br>遊びのきっかけになる。</h1>
+          <p class="hero-copy">行程と予算をまとめ、雨の日の代替案も準備。旅先での発見をボードに記録して、思い出をみんなでつくる旅の計画ツールです。</p>
+          <span class="demo-notice"><span class="demo-dot" aria-hidden="true"></span>公開用デモ・初期値はサンプル・このブラウザー内に保存</span>
+        </section>
+
+        <section class="trip-settings" aria-label="旅行の基本情報">
+          <div class="field">
+            <label for="trip-title">旅のタイトル</label>
+            <input id="trip-title" maxlength="70" value="週末の小さな旅">
+          </div>
+          <div class="field">
+            <label for="trip-date">出発日</label>
+            <input id="trip-date" type="date">
+          </div>
+          <div class="field">
+            <label for="budget-limit">予算の目安（円）</label>
+            <input id="budget-limit" type="number" min="0" step="500" inputmode="numeric" value="20000">
+          </div>
+        </section>
+
+        <section class="section" id="itinerary" aria-labelledby="itinerary-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">01 / YOUR ROUTE</p>
+              <h2 id="itinerary-title">旅の行程</h2>
+            </div>
+            <p class="section-aside">予定と雨の日プランを一緒にメモ</p>
+          </div>
+          <div class="card">
+            <div id="itinerary-list" class="itinerary-list"></div>
+            <div class="itinerary-actions">
+              <button class="button button-soft" id="add-stop" type="button">＋ 予定を追加</button>
+              <span class="section-aside">時間・場所・内容は自由に編集できます</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="columns">
+          <section class="section" id="budget" aria-labelledby="budget-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">02 / SPEND WISELY</p>
+                <h2 id="budget-title">予算とおみやげ</h2>
+              </div>
+            </div>
+            <div class="card">
+              <div class="budget-summary">
+                <div class="metric"><span>予算の目安</span><strong id="budget-limit-label">—</strong></div>
+                <div class="metric"><span>登録した合計</span><strong id="budget-total">—</strong></div>
+              </div>
+              <div class="budget-track" role="progressbar" id="budget-progress" aria-label="予算の使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="budget-progress-bar"></span>
+              </div>
+              <div class="budget-label"><span id="budget-message">予算を入力すると使用率を表示します</span><span id="budget-percent">0%</span></div>
+              <div id="budget-list" class="budget-list" aria-live="polite"></div>
+              <form id="budget-form" class="budget-form">
+                <div class="field">
+                  <label for="item-name">項目</label>
+                  <input id="item-name" maxlength="60" placeholder="例：水族館のおみやげ" required>
+                </div>
+                <div class="field">
+                  <label for="item-category">種類</label>
+                  <select id="item-category">
+                    <option>交通</option>
+                    <option>食事</option>
+                    <option>宿泊</option>
+                    <option>おみやげ</option>
+                    <option>その他</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="item-amount">金額（円）</label>
+                  <input id="item-amount" type="number" min="0" step="100" inputmode="numeric" placeholder="1000" required>
+                </div>
+                <label class="check-row" for="item-priority">
+                  <input id="item-priority" type="checkbox">
+                  優先して買いたい
+                </label>
+                <button class="button button-primary" type="submit">予算に追加</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="section" id="quest" aria-labelledby="quest-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">03 / MAKE A MEMORY</p>
+                <h2 id="quest-title">発見ボード</h2>
+              </div>
+            </div>
+            <div class="card quest-card">
+              <div class="quest-status">
+                <span class="quest-pill" id="board-position">スタート</span>
+                <span class="quest-pill" id="board-count">0 / 12 マス</span>
+              </div>
+              <ol class="board" id="board" aria-label="旅の発見ボード"></ol>
+              <div class="quest-actions">
+                <button class="button button-primary" id="roll-button" type="button">サイコロを振る</button>
+                <button class="button button-soft" id="draw-card" type="button">発見カードを引く</button>
+                <button class="button button-danger" id="reset-board" type="button">ボードをリセット</button>
+              </div>
+              <div class="card-result" aria-live="polite" aria-atomic="true">
+                <strong id="card-title">旅のミッション</strong>
+                <p id="card-description">「初めて見たもの」をひとつ見つけて、ボードを進めよう。</p>
+              </div>
+              <ol class="quest-log" id="quest-log" aria-label="最近のボード記録"></ol>
+            </div>
+          </section>
+        </div>
+
+        <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="footer">
+        <p>TRIP QUEST — 旅の計画と発見をつなぐ、ブラウザー内デモ。</p>
+        <a href="../../">Rick Har のポートフォリオ</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var storageKey = "rick-har-trip-quest-demo-v1";
+        var defaultState = {
+          title: "週末の小さな旅",
+          date: "",
+          budgetLimit: 20000,
+          itinerary: [
+            { time: "09:30", place: "出発地", activity: "旅のスタート", rainAlternative: "屋根のある場所で集合" },
+            { time: "11:00", place: "訪問先", activity: "散策・体験", rainAlternative: "屋内で楽しめる場所へ変更" },
+            { time: "13:00", place: "昼食", activity: "気になるお店でランチ", rainAlternative: "駅近のお店を候補にする" }
+          ],
+          budgetItems: [
+            { name: "移動費（サンプル）", category: "交通", amount: 3000, priority: false },
+            { name: "旅先のおみやげ候補", category: "おみやげ", amount: 2000, priority: true }
+          ],
+          boardPosition: 0,
+          questLog: []
+        };
+        var cards = [
+          { title: "寄り道チャンス", description: "気になる路地をひとつ歩いてみよう。ボードを1マス進む。", move: 1 },
+          { title: "ご当地ハント", description: "その土地ならではの看板や食べ物を見つけよう。もう1回振れる。", move: 0 },
+          { title: "ひと休み", description: "景色を見ながらひと休み。今回はその場で休憩。", move: 0 },
+          { title: "雨宿りスポット", description: "近くの屋内スポットを探して、雨の日リストにもメモしよう。", move: 0 },
+          { title: "旅の発見", description: "今日いちばん心に残ったことを、ひとことで記録しよう。", move: 0 },
+          { title: "おみやげ相談", description: "優先リストから、持ち帰りたいものをひとつ選ぼう。", move: 0 }
+        ];
+        var status = document.getElementById("save-status");
+        var state = loadState();
+
+        document.getElementById("trip-title").value = state.title;
+        document.getElementById("trip-date").value = state.date;
+        document.getElementById("budget-limit").value = String(state.budgetLimit);
+        renderItinerary();
+        renderBudget();
+        renderBoard();
+
+        document.getElementById("trip-title").addEventListener("input", function (event) {
+          state.title = event.currentTarget.value;
+          saveState();
+        });
+        document.getElementById("trip-date").addEventListener("input", function (event) {
+          state.date = event.currentTarget.value;
+          saveState();
+        });
+        document.getElementById("budget-limit").addEventListener("input", function (event) {
+          state.budgetLimit = Math.max(0, Number(event.currentTarget.value) || 0);
+          renderBudget();
+          saveState();
+        });
+        document.getElementById("add-stop").addEventListener("click", function () {
+          state.itinerary.push({ time: "", place: "", activity: "", rainAlternative: "" });
+          renderItinerary();
+          saveState();
+        });
+        document.getElementById("itinerary-list").addEventListener("input", updateItineraryField);
+        document.getElementById("itinerary-list").addEventListener("click", removeItineraryItem);
+        document.getElementById("budget-form").addEventListener("submit", addBudgetItem);
+        document.getElementById("budget-list").addEventListener("click", removeBudgetItem);
+        document.getElementById("roll-button").addEventListener("click", rollDice);
+        document.getElementById("draw-card").addEventListener("click", drawCard);
+        document.getElementById("reset-board").addEventListener("click", resetBoard);
+        document.getElementById("print-button").addEventListener("click", function () {
+          window.print();
+        });
+
+        function cloneDefaults() {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+
+        function loadState() {
+          try {
+            var saved = localStorage.getItem(storageKey);
+            if (!saved) return cloneDefaults();
+            var parsed = JSON.parse(saved);
+            if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.itinerary) || !Array.isArray(parsed.budgetItems)) {
+              throw new Error("保存データの形式が異なります。");
+            }
+            return {
+              title: typeof parsed.title === "string" ? parsed.title.slice(0, 70) : defaultState.title,
+              date: typeof parsed.date === "string" ? parsed.date : "",
+              budgetLimit: Number.isFinite(Number(parsed.budgetLimit)) ? Math.max(0, Number(parsed.budgetLimit)) : defaultState.budgetLimit,
+              itinerary: parsed.itinerary.filter(isRecord).map(function (item) {
+                return {
+                  time: textValue(item.time),
+                  place: textValue(item.place),
+                  activity: textValue(item.activity),
+                  rainAlternative: textValue(item.rainAlternative)
+                };
+              }),
+              budgetItems: parsed.budgetItems.filter(isRecord).map(function (item) {
+                return {
+                  name: textValue(item.name),
+                  category: textValue(item.category),
+                  amount: Math.max(0, Number(item.amount) || 0),
+                  priority: Boolean(item.priority)
+                };
+              }),
+              boardPosition: Math.min(12, Math.max(0, Number(parsed.boardPosition) || 0)),
+              questLog: Array.isArray(parsed.questLog) ? parsed.questLog.filter(function (line) { return typeof line === "string"; }).slice(0, 5) : []
+            };
+          } catch (error) {
+            status.textContent = "保存データを読み込めませんでした。サンプル内容で開始します。";
+            return cloneDefaults();
+          }
+        }
+
+        function isRecord(value) {
+          return value && typeof value === "object" && !Array.isArray(value);
+        }
+
+        function textValue(value) {
+          return typeof value === "string" ? value.slice(0, 180) : "";
+        }
+
+        function saveState() {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(state));
+            status.textContent = "入力内容をこのブラウザーに保存しました。";
+          } catch (error) {
+            status.textContent = "このブラウザーでは保存できませんでした。印刷するか、入力内容を控えてください。";
+          }
+        }
+
+        function makeField(labelText, value, fieldName, type, rowIndex) {
+          var wrapper = document.createElement("div");
+          wrapper.className = "field";
+          var inputId = "stop-" + rowIndex + "-" + fieldName;
+          var label = document.createElement("label");
+          label.htmlFor = inputId;
+          label.textContent = labelText;
+          var input = document.createElement("input");
+          input.id = inputId;
+          input.type = type || "text";
+          input.value = value;
+          input.maxLength = fieldName === "time" ? 5 : 100;
+          input.dataset.index = String(rowIndex);
+          input.dataset.field = fieldName;
+          wrapper.appendChild(label);
+          wrapper.appendChild(input);
+          return wrapper;
+        }
+
+        function renderItinerary() {
+          var list = document.getElementById("itinerary-list");
+          list.replaceChildren();
+          state.itinerary.forEach(function (item, index) {
+            var card = document.createElement("div");
+            card.className = "stop-card";
+            card.appendChild(makeField("時間", item.time, "time", "time", index));
+            card.appendChild(makeField("場所", item.place, "place", "text", index));
+            card.appendChild(makeField("予定", item.activity, "activity", "text", index));
+            card.appendChild(makeField("雨の日の代替案", item.rainAlternative, "rainAlternative", "text", index));
+            var remove = document.createElement("button");
+            remove.className = "button button-danger remove-stop";
+            remove.type = "button";
+            remove.textContent = "削除";
+            remove.setAttribute("aria-label", (item.place || "この予定") + "を削除");
+            remove.dataset.index = String(index);
+            card.appendChild(remove);
+            list.appendChild(card);
+          });
+        }
+
+        function updateItineraryField(event) {
+          var target = event.target;
+          if (!target.matches("input[data-index][data-field]")) return;
+          var index = Number(target.dataset.index);
+          var field = target.dataset.field;
+          if (!state.itinerary[index] || ["time", "place", "activity", "rainAlternative"].indexOf(field) === -1) return;
+          state.itinerary[index][field] = target.value;
+          saveState();
+        }
+
+        function removeItineraryItem(event) {
+          var target = event.target.closest("button[data-index]");
+          if (!target) return;
+          state.itinerary.splice(Number(target.dataset.index), 1);
+          renderItinerary();
+          saveState();
+        }
+
+        function addBudgetItem(event) {
+          event.preventDefault();
+          var name = document.getElementById("item-name").value.trim();
+          var amount = Number(document.getElementById("item-amount").value);
+          if (!name || !Number.isFinite(amount) || amount < 0) return;
+          state.budgetItems.push({
+            name: name,
+            category: document.getElementById("item-category").value,
+            amount: Math.round(amount),
+            priority: document.getElementById("item-priority").checked
+          });
+          event.currentTarget.reset();
+          renderBudget();
+          saveState();
+        }
+
+        function removeBudgetItem(event) {
+          var target = event.target.closest("button[data-index]");
+          if (!target) return;
+          state.budgetItems.splice(Number(target.dataset.index), 1);
+          renderBudget();
+          saveState();
+        }
+
+        function yen(value) {
+          return new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY", maximumFractionDigits: 0 }).format(value);
+        }
+
+        function renderBudget() {
+          var total = state.budgetItems.reduce(function (sum, item) { return sum + item.amount; }, 0);
+          var limit = state.budgetLimit;
+          var percent = limit > 0 ? Math.round(total / limit * 100) : (total > 0 ? 100 : 0);
+          var cappedPercent = Math.min(100, percent);
+          document.getElementById("budget-limit-label").textContent = yen(limit);
+          document.getElementById("budget-total").textContent = yen(total);
+          document.getElementById("budget-percent").textContent = percent + "%";
+          document.getElementById("budget-message").textContent = limit > 0
+            ? (total > limit ? "予算を超えています。優先度を見直してみましょう。" : "予算内です。優先項目を確認できます。")
+            : "予算を入力すると使用率を表示します";
+          document.getElementById("budget-progress-bar").style.width = cappedPercent + "%";
+          document.getElementById("budget-progress-bar").classList.toggle("within-budget", total <= limit);
+          document.getElementById("budget-progress").setAttribute("aria-valuenow", String(cappedPercent));
+          var list = document.getElementById("budget-list");
+          list.replaceChildren();
+          state.budgetItems.forEach(function (item, index) {
+            var row = document.createElement("div");
+            row.className = "budget-row";
+            var name = document.createElement("div");
+            name.className = "budget-item-name";
+            name.textContent = item.name;
+            var meta = document.createElement("span");
+            meta.className = "budget-item-meta";
+            meta.textContent = item.category;
+            name.appendChild(meta);
+            row.appendChild(name);
+            if (item.priority) {
+              var badge = document.createElement("span");
+              badge.className = "priority-badge";
+              badge.textContent = "優先";
+              row.appendChild(badge);
+            } else {
+              var empty = document.createElement("span");
+              row.appendChild(empty);
+            }
+            var amount = document.createElement("strong");
+            amount.className = "budget-value";
+            amount.textContent = yen(item.amount);
+            row.appendChild(amount);
+            var remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "button button-danger budget-remove";
+            remove.textContent = "削除";
+            remove.setAttribute("aria-label", item.name + "を予算から削除");
+            remove.dataset.index = String(index);
+            row.appendChild(remove);
+            list.appendChild(row);
+          });
+        }
+
+        function renderBoard() {
+          var board = document.getElementById("board");
+          board.replaceChildren();
+          for (var index = 0; index <= 12; index += 1) {
+            var tile = document.createElement("li");
+            tile.className = "board-tile";
+            if (index === state.boardPosition) tile.classList.add("is-player");
+            if (index === 0) {
+              tile.textContent = "START";
+            } else if (index === 12) {
+              tile.textContent = "GOAL";
+            } else {
+              tile.textContent = index % 3 === 0 ? "発見 " + index : "マス " + index;
+            }
+            if (index === state.boardPosition) {
+              var token = document.createElement("span");
+              token.className = "player-token";
+              token.textContent = "●";
+              token.setAttribute("aria-label", "現在地");
+              tile.appendChild(token);
+            }
+            board.appendChild(tile);
+          }
+          document.getElementById("board-position").textContent = state.boardPosition === 12 ? "GOAL 到着！" : (state.boardPosition === 0 ? "スタート" : "現在地 " + state.boardPosition);
+          document.getElementById("board-count").textContent = state.boardPosition + " / 12 マス";
+          document.getElementById("roll-button").disabled = state.boardPosition >= 12;
+          var log = document.getElementById("quest-log");
+          log.replaceChildren();
+          state.questLog.forEach(function (line) {
+            var entry = document.createElement("li");
+            entry.textContent = line;
+            log.appendChild(entry);
+          });
+        }
+
+        function addLog(line) {
+          state.questLog.unshift(line);
+          state.questLog = state.questLog.slice(0, 5);
+        }
+
+        function rollDice() {
+          if (state.boardPosition >= 12) return;
+          var dice = Math.floor(Math.random() * 6) + 1;
+          var oldPosition = state.boardPosition;
+          state.boardPosition = Math.min(12, state.boardPosition + dice);
+          addLog("サイコロ " + dice + "： " + oldPosition + " → " + state.boardPosition + " マス");
+          document.getElementById("card-title").textContent = "サイコロは " + dice + "！";
+          document.getElementById("card-description").textContent = state.boardPosition === 12
+            ? "ゴール！今日の旅で見つけたものをみんなで共有しよう。"
+            : state.boardPosition + " マス目に到着。発見カードを引いてみよう。";
+          renderBoard();
+          saveState();
+        }
+
+        function drawCard() {
+          var card = cards[Math.floor(Math.random() * cards.length)];
+          if (card.move > 0) state.boardPosition = Math.min(12, state.boardPosition + card.move);
+          addLog("カード「" + card.title + "」を引きました");
+          document.getElementById("card-title").textContent = card.title;
+          document.getElementById("card-description").textContent = card.description;
+          renderBoard();
+          saveState();
+        }
+
+        function resetBoard() {
+          state.boardPosition = 0;
+          state.questLog = [];
+          document.getElementById("card-title").textContent = "旅のミッション";
+          document.getElementById("card-description").textContent = "「初めて見たもの」をひとつ見つけて、ボードを進めよう。";
+          renderBoard();
+          saveState();
+        }
+      })();
+    </script>
+  </body>
+</html>
