@@ -146,7 +146,7 @@ window.portfolioContent = {
       title: "TRIP QUEST｜旅の計画と発見をつなぐ公開デモ",
       label: "単一HTML / 説明内容から再構成したデモ",
       summary: "行程・雨の日の代替案・予算・優先したいおみやげをまとめ、旅先での発見をボードゲーム風に記録するブラウザー内デモです。",
-      demoUrl: "https://rikunoru.github.io/portfolio/projects/trip-quest/",
+      demoUrl: "https://rick-har.github.io/portfolio/projects/trip-quest/",
       caseStudy: [
         {
           label: "できること",

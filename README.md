@@ -34,7 +34,7 @@
 
 ## 単一HTMLデモ
 
-`projects/trip-quest/index.html` は、会話で共有された要件から再構成した公開デモです。Google Drive上の元HTMLではありません。ローカルで `index.html` を開いても動きます。GitHub Pagesでは現在の公開元ブランチのまま、`https://rikunoru.github.io/portfolio/projects/trip-quest/` で表示できます。入力内容はブラウザーのLocalStorageに保存され、外部APIやサーバーには送信しません。
+`projects/trip-quest/index.html` は、会話で共有された要件から再構成した公開デモです。Google Drive上の元HTMLではありません。ローカルで `index.html` を開いても動きます。GitHub Pagesでは現在の公開元ブランチのまま、`https://rick-har.github.io/portfolio/projects/trip-quest/` で表示できます。入力内容はブラウザーのLocalStorageに保存され、外部APIやサーバーには送信しません。
 
 ## ローカル確認
 
@@ -46,7 +46,7 @@ python -m http.server 8000
 
 ## GitHub Pages で公開
 
-公開サイト: <https://rikunoru.github.io/portfolio/>
+公開サイト: <https://rick-har.github.io/portfolio/>
 
 GitHub Pages は `rikunoru-japanese-portfolio-website` ブランチのルートを公開元として使用します。変更をこのブランチへ push すると自動で更新されます。公開元は GitHub リポジトリの **Settings → Pages** から確認できます。
 
