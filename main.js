@@ -90,10 +90,48 @@
     }
   });
   document.documentElement.lang = language;
-  document.title = content.displayName + " | Portfolio";
+  document.title =
+    language === "en"
+      ? content.displayName + " | Portfolio"
+      : content.displayName + " | ポートフォリオ";
   const descriptionMeta = document.querySelector('meta[name="description"]');
   if (descriptionMeta) {
     descriptionMeta.content = ui.metaDescription;
+  }
+  const socialTitle =
+    language === "en"
+      ? content.displayName + " | Portfolio"
+      : content.displayName + " | ポートフォリオ";
+  const socialDescription = document.querySelector('meta[property="og:description"]');
+  if (socialDescription) {
+    socialDescription.content = ui.metaDescription;
+  }
+  const socialTitleMeta = document.querySelector('meta[property="og:title"]');
+  if (socialTitleMeta) {
+    socialTitleMeta.content = socialTitle;
+  }
+  const socialUrlMeta = document.querySelector('meta[property="og:url"]');
+  if (socialUrlMeta) {
+    socialUrlMeta.content =
+      window.location.origin +
+      window.location.pathname +
+      (language === "en" ? "?lang=en" : "");
+  }
+  const socialLocale = document.querySelector('meta[property="og:locale"]');
+  if (socialLocale) {
+    socialLocale.content = language === "en" ? "en_US" : "ja_JP";
+  }
+  const socialAlternateLocale = document.querySelector('meta[property="og:locale:alternate"]');
+  if (socialAlternateLocale) {
+    socialAlternateLocale.content = language === "en" ? "ja_JP" : "en_US";
+  }
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twitterTitle) {
+    twitterTitle.content = socialTitle;
+  }
+  const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+  if (twitterDescription) {
+    twitterDescription.content = ui.metaDescription;
   }
   document.querySelector(".wordmark").setAttribute(
     "aria-label",

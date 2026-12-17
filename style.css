@@ -588,14 +588,22 @@ summary:focus-visible {
   }
 
   .header-inner {
-    min-height: 68px;
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 12px;
   }
 
   .site-nav {
-    gap: 16px;
+    flex: 1;
+    gap: 8px 16px;
   }
 
   .header-controls {
+    width: 100%;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 10px;
   }
 
@@ -635,11 +643,7 @@ summary:focus-visible {
 
 @media (max-width: 420px) {
   .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    padding-block: 10px;
+    gap: 8px;
   }
 
   .site-nav {
@@ -671,4 +675,10 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
+}
+
+.noscript-notice {
+  margin: 0 auto 32px;
+  width: min(var(--content-width), calc(100% - 64px));
+  color: var(--muted);
 }
