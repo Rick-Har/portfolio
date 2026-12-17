@@ -116,6 +116,14 @@
   if (descriptionMeta) {
     descriptionMeta.content = ui.metaDescription;
   }
+  const canonicalUrl =
+    window.location.origin +
+    window.location.pathname +
+    (language === "en" ? "?lang=en" : "");
+  const canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonicalLink) {
+    canonicalLink.href = canonicalUrl;
+  }
   const socialTitle =
     language === "en"
       ? content.displayName + " | Portfolio"
@@ -130,10 +138,7 @@
   }
   const socialUrlMeta = document.querySelector('meta[property="og:url"]');
   if (socialUrlMeta) {
-    socialUrlMeta.content =
-      window.location.origin +
-      window.location.pathname +
-      (language === "en" ? "?lang=en" : "");
+    socialUrlMeta.content = canonicalUrl;
   }
   const socialLocale = document.querySelector('meta[property="og:locale"]');
   if (socialLocale) {
