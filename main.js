@@ -2,6 +2,24 @@
   "use strict";
 
   const language = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "ja";
+  const mainScriptUrl = document.currentScript.src;
+  if (language === "en" && !window.portfolioContentEn) {
+    const englishContentScript = document.createElement("script");
+    englishContentScript.src = "./content.en.js?v=1";
+    englishContentScript.addEventListener("load", function () {
+      const rerenderScript = document.createElement("script");
+      rerenderScript.src = mainScriptUrl;
+      rerenderScript.addEventListener("error", function () {
+        throw new Error("Portfolio rendering script could not be reloaded.");
+      });
+      document.head.appendChild(rerenderScript);
+    });
+    englishContentScript.addEventListener("error", function () {
+      throw new Error("English portfolio content could not be loaded.");
+    });
+    document.head.appendChild(englishContentScript);
+    return;
+  }
   const content = language === "en" ? window.portfolioContentEn : window.portfolioContent;
   if (!content) {
     throw new Error("Portfolio content for the selected language could not be loaded.");
