@@ -12,7 +12,7 @@ window.portfolioContent = {
     {
       title: "UMEDA FLOW｜大阪駅北側を舞台にした3Dゲーム",
       label: "試作",
-      image: { src: "images/umeda-flow_gameplay.jpg", alt: "UMEDA FLOWのゲーム画面。大階段へ向かう歩行者と案内サイン" },
+      image: { src: "images/umeda.svg", alt: "UMEDA FLOWのゲーム画面。大階段へ向かう歩行者と案内サイン" },
       summary: "朝・昼・夕・夜の4時間帯で目標が変わる、大阪駅北側の3Dゲームです。サインやベンチの配置を変えると、ゲーム内の人の流れがどう変わるかを体験できます。",
       caseStudy: [
         {
@@ -55,7 +55,7 @@ window.portfolioContent = {
     {
       title: "商業施設が開業すると、周囲の人出はどう変わるか",
       label: "データ分析",
-      image: { src: "images/mobility-prediction_validation.png", alt: "人流予測の検証結果。RMSLEが約1.8%低下したことを示す図" },
+      image: { src: "images/mobility.svg", alt: "人流予測の検証結果。RMSLEが約1.8%低下したことを示す図" },
       summary: "第3回 国土交通省 地理空間情報データチャレンジの課題を使い、開業前3か月の人流や施設の属性から、開業後3か月の平均来訪者数を予測しました。対象は施設がある500m四方の区画と周囲8区画で、658事案をイベント単位で分けて評価しました。誤差の指標はベースラインより約1.8%小さくなりました（同じ配布データでの探索的比較で、公式スコアではありません）。",
       caseStudy: [
         {
@@ -93,7 +93,7 @@ window.portfolioContent = {
     },
     {
       title: "自治体連携の食中毒予防動画｜企画とディレクション",
-      image: { src: "images/sakai-food-safety_production-still.jpg", alt: "食中毒予防動画のキャラクター「カンピロ君」" },
+      image: { src: "images/sakai.svg", alt: "食中毒予防動画のキャラクター「カンピロ君」" },
       label: "映像制作 / ディレクター",
       summary: "堺市保健所と共同制作した、若い視聴者向けの食中毒予防動画です。ディレクターとして、自治体が求める正確さと、最後まで見てもらえるテンポの両立を担当しました。",
       caseStudy: [
