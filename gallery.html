@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rick Har | 作品一覧</title>
+<style>
+body{margin:0;background:#faf9f6;color:#172033;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.7}
+main{width:min(1080px,calc(100% - 48px));margin:0 auto;padding:48px 0 80px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:#596273;margin:0 0 8px}
+.filters{margin:24px 0;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid #d8d8d3;background:#fff;padding:6px 14px;border-radius:3px;cursor:pointer;font-size:14px}
+.filters button[aria-pressed="true"]{background:#172033;color:#fff;border-color:#172033}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 24px}
+.work img{width:100%;height:auto;display:block}
+.work h2{font-size:16px;margin:10px 0 2px}
+.meta{color:#596273;font-size:13px;margin:0}
+a{color:#164ac6}
+</style>
+</head>
+<body>
+<main>
+<h1>Rick Har</h1>
+<p class="sub">データと現場をつなぎ、人が迷わず動ける仕組みをつくる。</p>
+<p class="sub"><a href="./">ポートフォリオへ戻る</a> / <a href="https://github.com/Rick-Har">GitHub</a></p>
+<div class="filters" role="group" aria-label="分類で絞り込む">
+<button data-filter="all" aria-pressed="true">すべて</button>
+<button data-filter="game" aria-pressed="false">ゲーム・試作</button>
+<button data-filter="data" aria-pressed="false">データ分析</button>
+<button data-filter="video" aria-pressed="false">映像</button>
+</div>
+<div class="grid">
+<article class="work" data-cat="game">
+<img src="images/umeda.svg" alt="UMEDA FLOWのゲーム画面">
+<h2>UMEDA FLOW</h2>
+<p class="meta">大阪駅北側の3Dゲーム / Unity・C#・PLATEAU</p>
+</article>
+<article class="work" data-cat="data">
+<img src="images/mobility.svg" alt="人流予測の検証結果の図">
+<h2>商業施設開業後の人流予測</h2>
+<p class="meta">地理空間情報データチャレンジ / Python・LightGBM</p>
+</article>
+<article class="work" data-cat="video">
+<img src="images/sakai.svg" alt="食中毒予防動画のキャラクター">
+<h2>自治体連携の食中毒予防動画</h2>
+<p class="meta">堺市保健所と共同制作 / 企画・ディレクション</p>
+</article>
+</div>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    var f=b.dataset.filter;
+    document.querySelectorAll('.work').forEach(function(w){
+      w.style.display=(f==='all'||w.dataset.cat===f)?'':'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
