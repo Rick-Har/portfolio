@@ -42,6 +42,14 @@
           text: "The provisional rules award two stars for a four-person morning reduction and three for five or more. At noon, the comparison uses a 30-second count against twice the pre-placement 15-second count, with thresholds of eight and fourteen additional people. Evening checks placement mistakes; night checks walking distance including stairs. These are game rules, not evidence about real pedestrian behavior. No first-time-player user test has been conducted."
         },
         {
+          label: "Design choices",
+          text: "Each time of day changes what goes wrong: a morning queue at the stairs, midday lingering by the water, evening placement decisions, and moving through darkness at night. The same place serves different purposes at different hours. Players can change placements and retry immediately, comparing outcomes themselves rather than being told the answer."
+        },
+        {
+          label: "My role",
+          text: "I set the concept, the objectives and scoring for each time of day, playtested builds, and directed improvements. Implementation used AI assistance, with automated checks recorded for clearing missions, scoring, and save restoration. I judge the work by whether players understand why a placement matters, not by feature count, and a redesign is in progress on that basis."
+        },
+        {
           label: "Limitations",
           text: "Counts are in-game values. They do not demonstrate measured local pedestrian flows or the real-world effect of installing signs or benches. Fine details of the city model and hands-on playability have not been validated."
         }
@@ -80,6 +88,14 @@
           text: "On the fixed seed-42 split, RMSLE was 0.225404 for the baseline and 0.221376 for the revised candidate; event-average error decreased for 376 of 658 cases. Across seeds 42, 101, 202, and 303, the mean was 0.225227 for the baseline and 0.221153 for the candidate, with a lower aggregate score in all four splits. These are exploratory comparisons on the same released dataset."
         },
         {
+          label: "Design choices",
+          text: "Error patterns differed between the central grid cell and its neighbors, so the center received its own model. Evaluation splits by event so the same facility never appears in both training and evaluation. Pseudo-anonymization and region-based splits were also tested; changes that did not improve results consistently were not adopted."
+        },
+        {
+          label: "My role",
+          text: "I designed the features, compared models, chose the splitting method, and documented what the results do and do not prove. A better number alone was never treated as sufficient evidence."
+        },
+        {
           label: "Reproducibility and attribution",
           text: "The original 0.221376 candidate was reproduced locally, but that reproduction also used the outer evaluation fold for LightGBM early stopping, which may make the score optimistic. Follow-up inner-split experiments did not meet the adoption criteria for additional changes, so the candidate was retained. There is no independent-data evaluation or official score, and the candidate CSV was not submitted. Available records do not establish individual implementation ownership."
         }
@@ -108,6 +124,14 @@
         {
           label: "Production coordination",
           text: "Responsibilities included location-permit applications, schedule management, editing guidance, and delivery management, connecting stakeholders and production stages from planning through delivery."
+        },
+        {
+          label: "Design choices",
+          text: "The health center needed accurate hygiene information; the student crew wanted younger viewers to watch to the end. I listened to both sides and aligned them on one goal: making preventive behavior easy to understand. Familiar situations, a barbecue and a home party, lead into the warnings. Every revision was recorded with the seconds changed and the reason, so reviewers could check each fix."
+        },
+        {
+          label: "My role",
+          text: "As director, I handled the structure, location-permit applications, production schedule, editing guidance, and delivery. Responses to the health center's content checks covered symptom descriptions, hand-washing depictions, and material sources, all documented in writing."
         },
         {
           label: "Evidence and scope",
