@@ -50,6 +50,10 @@
           text: "I set the concept, the objectives and scoring for each time of day, playtested builds, and directed improvements. Implementation used AI assistance, with automated checks recorded for clearing missions, scoring, and save restoration. I judge the work by whether players understand why a placement matters, not by feature count, and a redesign is in progress on that basis."
         },
         {
+          label: "Reflection",
+          text: "More features did not make it fun when the player only pressed buttons where told. The redesign centers on players changing the layout themselves and watching routes and staying places change. Testing with first-time players is next."
+        },
+        {
           label: "Limitations",
           text: "Counts are in-game values. They do not demonstrate measured local pedestrian flows or the real-world effect of installing signs or benches. Fine details of the city model and hands-on playability have not been validated."
         }
@@ -96,6 +100,10 @@
           text: "I designed the features, compared models, chose the splitting method, and documented what the results do and do not prove. A better number alone was never treated as sufficient evidence."
         },
         {
+          label: "Reflection",
+          text: "How data is split shapes how results should be read. Next time I will fix the training/evaluation boundary, including early-stopping data, before running experiments."
+        },
+        {
           label: "Reproducibility and attribution",
           text: "The original 0.221376 candidate was reproduced locally, but that reproduction also used the outer evaluation fold for LightGBM early stopping, which may make the score optimistic. Follow-up inner-split experiments did not meet the adoption criteria for additional changes, so the candidate was retained. There is no independent-data evaluation or official score, and the candidate CSV was not submitted. Available records do not establish individual implementation ownership."
         }
@@ -132,6 +140,10 @@
         {
           label: "My role",
           text: "As director, I handled the structure, location-permit applications, production schedule, editing guidance, and delivery. Responses to the health center's content checks covered symptom descriptions, hand-washing depictions, and material sources, all documented in writing."
+        },
+        {
+          label: "Reflection",
+          text: "Accuracy and watchability are not a trade-off when both sides share one goal. Next time I want a design that can measure whether behavior changed after viewing."
         },
         {
           label: "Evidence and scope",
