@@ -754,3 +754,11 @@ summary:focus-visible {
 .other-project-title { font-size: 16px; }
 .other-project-description { font-size: 14px; color: var(--muted); }
 .code-sample-grid, .other-groups { font-size: 14px; }
+
+/* Four rules against AI-looking screens: less explanation, no nested frames,
+   badges/color only where meaningful, one standout element per screen */
+.eyebrow { display: none; }
+.works-count { display: none; }
+.project-card { border-bottom: none; }
+.secondary-section .section-heading { border-bottom: 1px solid var(--line); }
+.project-category { color: var(--muted); }
