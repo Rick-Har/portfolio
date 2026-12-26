@@ -22,34 +22,41 @@ a{color:#164ac6}
 <body>
 <main>
 <h1>Rick Har</h1>
-<p class="sub">データと現場をつなぎ、人が迷わず動ける仕組みをつくる。</p>
-<p class="sub">代表作3件のビジュアル入口です。詳しい内容はポートフォリオの代表作欄にあります。</p>
-<p class="sub"><a href="./">ポートフォリオへ戻る</a> / <a href="https://github.com/Rick-Har">GitHub</a></p>
+<p class="sub" data-en="Connecting data with real-world needs. Designing tools that help people take the next step.">データと現場をつなぎ、人が迷わず動ける仕組みをつくる。</p>
+<p class="sub" data-en="A visual entry point to three featured works. See the portfolio for details.">代表作3件のビジュアル入口です。詳しい内容はポートフォリオの代表作欄にあります。</p>
+<p class="sub"><a href="./" data-en="Back to portfolio">ポートフォリオへ戻る</a> / <a href="https://github.com/Rick-Har">GitHub</a></p>
 <div class="filters" role="group" aria-label="分類で絞り込む">
-<button data-filter="all" aria-pressed="true">すべて</button>
-<button data-filter="game" aria-pressed="false">ゲーム・試作</button>
-<button data-filter="data" aria-pressed="false">データ分析</button>
-<button data-filter="video" aria-pressed="false">映像</button>
+<button data-filter="all" aria-pressed="true" data-en="All">すべて</button>
+<button data-filter="game" aria-pressed="false" data-en="Games / prototypes">ゲーム・試作</button>
+<button data-filter="data" aria-pressed="false" data-en="Data analysis">データ分析</button>
+<button data-filter="video" aria-pressed="false" data-en="Video">映像</button>
 </div>
 <div class="grid">
 <article class="work" data-cat="game">
-<img src="images/umeda.svg" alt="UMEDA FLOWのゲーム画面">
+<img src="images/umeda.svg" alt="UMEDA FLOWのゲーム画面" data-alt-en="UMEDA FLOW gameplay">
 <h2>UMEDA FLOW</h2>
-<p class="meta">大阪駅北側の3Dゲーム / Unity・C#・PLATEAU</p>
+<p class="meta" data-en="3D game north of Osaka Station / Unity, C#, PLATEAU">大阪駅北側の3Dゲーム / Unity・C#・PLATEAU</p>
 </article>
 <article class="work" data-cat="data">
-<img src="images/mobility.svg" alt="人流予測の検証結果の図">
-<h2>商業施設開業後の人流予測</h2>
-<p class="meta">地理空間情報データチャレンジ / Python・LightGBM</p>
+<img src="images/mobility.svg" alt="人流予測の検証結果の図" data-alt-en="Footfall forecast validation chart">
+<h2 data-en="Footfall forecasting after a commercial facility opening">商業施設開業後の人流予測</h2>
+<p class="meta" data-en="Geospatial data challenge / Python, LightGBM">地理空間情報データチャレンジ / Python・LightGBM</p>
 </article>
 <article class="work" data-cat="video">
-<img src="images/sakai.svg" alt="食中毒予防動画のキャラクター">
-<h2>自治体連携の食中毒予防動画</h2>
-<p class="meta">堺市保健所と共同制作 / 企画・ディレクション</p>
+<img src="images/sakai.svg" alt="食中毒予防動画のキャラクター" data-alt-en="Characters from the food-poisoning prevention video">
+<h2 data-en="Food-poisoning prevention video with a local government">自治体連携の食中毒予防動画</h2>
+<p class="meta" data-en="Co-produced with Sakai City public health center / Planning and direction">堺市保健所と共同制作 / 企画・ディレクション</p>
 </article>
 </div>
 </main>
 <script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  document.documentElement.lang='en';
+  document.title='Rick Har | Works (3 featured)';
+  document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset.en});
+  document.querySelectorAll('[data-alt-en]').forEach(function(el){el.alt=el.dataset.altEn});
+  document.querySelector('.filters').setAttribute('aria-label','Filter by category');
+}
 document.querySelectorAll('.filters button').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});
