@@ -49,4 +49,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/weather-outfit/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/weather-outfit/"/>
   </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/gallery.html</loc>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/trip-quest/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/trip-quest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/trip-quest/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/trip-quest/"/>
+  </url>
+  <url>
+    <loc>https://rick-har.github.io/portfolio/projects/trip-quest/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://rick-har.github.io/portfolio/projects/trip-quest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rick-har.github.io/portfolio/projects/trip-quest/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rick-har.github.io/portfolio/projects/trip-quest/"/>
+  </url>
 </urlset>

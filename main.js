@@ -5,7 +5,7 @@
   const mainScriptUrl = document.currentScript.src;
   if (language === "en" && !window.portfolioContentEn) {
     const englishContentScript = document.createElement("script");
-    englishContentScript.src = "./content.en.js?v=2";
+    englishContentScript.src = "./content.en.js?v=3";
     englishContentScript.addEventListener("load", function () {
       const rerenderScript = document.createElement("script");
       rerenderScript.src = mainScriptUrl;
@@ -31,6 +31,7 @@
           navLabel: "On this page",
           navAbout: "About",
           navWorks: "Selected work",
+          navGallery: "Gallery (3 featured works)",
           navCode: "Code & technology",
           navResearch: "Research",
           navOther: "More work",
@@ -67,6 +68,7 @@
           navLabel: "ページ内ナビゲーション",
           navAbout: "プロフィール",
           navWorks: "代表作",
+          navGallery: "作品一覧（代表作3件）",
           navCode: "コード・技術",
           navResearch: "研究計画",
           navOther: "その他の制作",
@@ -309,6 +311,7 @@
       appendTextLink(nav, "#about", ui.navAbout);
     }
     appendTextLink(nav, "#works", ui.navWorks);
+    appendTextLink(nav, "./gallery.html", ui.navGallery);
     if (codeSamples.length) {
       appendTextLink(nav, "#code-section", ui.navCode);
     }

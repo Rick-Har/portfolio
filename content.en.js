@@ -19,6 +19,7 @@
     {
       title: "UMEDA FLOW | A 3D game set north of Osaka Station",
       label: "Prototype",
+      image: { src: "images/umeda.svg", alt: "UMEDA FLOW game screen: pedestrians heading toward the grand staircase, with wayfinding signs" },
       summary: "Crowd movement means different things at a morning queue and during an evening walk. This prototype turns the area north of Osaka Station into a game where objectives change by time of day.",
       caseStudy: mergeItems(source.featuredProjects[0].caseStudy, [
         {
@@ -73,6 +74,7 @@
     {
       title: "How does a new commercial facility affect nearby footfall?",
       label: "Data analysis",
+      image: { src: "images/mobility.svg", alt: "Footfall prediction validation chart showing RMSLE reduced by about 1.8%" },
       summary: "Using the third MLIT Geospatial Information Data Challenge, this project predicts average visitor counts for the three months after a facility opens from pre-opening footfall and facility attributes. The target covers the facility's 500 m grid cell and its eight neighboring cells.",
       caseStudy: mergeItems(source.featuredProjects[1].caseStudy, [
         {
@@ -123,6 +125,7 @@
     {
       title: "Food poisoning prevention video | Planning and direction",
       label: "Video production / Director",
+      image: { src: "images/sakai.svg", alt: "Campylo-kun, the character from the food-poisoning prevention video" },
       summary: "Planned a video to communicate prevention of Campylobacter food poisoning to younger audiences.",
       caseStudy: mergeItems(source.featuredProjects[2].caseStudy, [
         {
